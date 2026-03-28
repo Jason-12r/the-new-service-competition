@@ -1,0 +1,231 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>统一身份认证 - 登录与注册</title>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            dark: '#121212',
+            'dark-card': '#1e1e1e',
+            'dark-input': '#2d2d2d',
+          },
+          fontFamily: {
+            serif: ['EB Garamond', 'serif'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'EB Garamond', serif;
+      background-color: #121212;
+      color: #e5e5e5;
+    }
+    /* Ensuring form labels and inputs have a clean look despite the serif font */
+    input::placeholder {
+      font-family: sans-serif;
+      font-size: 0.875rem;
+    }
+  </style>
+<style data-purpose="layout-transitions">
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .tab-btn.active {
+      border-bottom: 2px solid #d4a373;
+      color: #d4a373;
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 bg-dark">
+<!-- BEGIN: AuthCard -->
+<main class="w-full max-w-md bg-dark-card rounded-custom shadow-2xl overflow-hidden border border-white/10" data-purpose="auth-container">
+<!-- Header Branding -->
+<div class="p-8 pb-4 text-center">
+<div class="w-12 h-12 bg-primary/20 rounded-full flex items-center justify-center mx-auto mb-4">
+<svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="text-2xl font-bold tracking-tight text-white">身份认证中心</h1>
+<p class="text-gray-400 text-sm mt-1">请登录或创建新账户</p>
+</div>
+<!-- BEGIN: Tabs -->
+<div class="flex border-b border-white/5 px-8" data-purpose="tab-navigation">
+<button class="tab-btn active flex-1 py-3 text-sm font-medium transition-colors duration-200" id="loginTabBtn" onclick="switchTab('login')">
+        登录
+      </button>
+<button class="tab-btn flex-1 py-3 text-sm font-medium transition-colors duration-200 text-gray-500 hover:text-gray-300" id="registerTabBtn" onclick="switchTab('register')">
+        注册
+      </button>
+</div>
+<!-- END: Tabs -->
+<div class="p-8">
+<!-- BEGIN: LoginForm -->
+<section class="tab-content active" data-purpose="login-form-section" id="loginContent">
+<form class="space-y-5" onsubmit="return false;">
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider" for="login-email">电子邮箱 / 用户名</label>
+<input class="w-full bg-dark-input border-none rounded-custom focus:ring-2 focus:ring-primary text-white py-3 px-4 transition-all" id="login-email" placeholder="example@domain.com" type="text"/>
+</div>
+<div class="space-y-1">
+<div class="flex justify-between items-center">
+<label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider" for="login-password">密码</label>
+<a class="text-xs text-primary hover:underline" href="#">忘记密码？</a>
+</div>
+<div class="relative">
+<input class="w-full bg-dark-input border-none rounded-custom focus:ring-2 focus:ring-primary text-white py-3 px-4 pr-10 transition-all" id="login-password" placeholder="请输入您的密码" type="password"/>
+<button class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white" onclick="togglePassword('login-password')" type="button">
+<svg class="h-5 w-5" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 rounded bg-dark-input border-none text-primary focus:ring-primary ring-offset-dark" id="remember" type="checkbox"/>
+<label class="ml-2 block text-sm text-gray-400" for="remember">记住我</label>
+</div>
+<button class="w-full bg-primary hover:bg-opacity-90 text-white font-bold py-3 rounded-custom transition-all shadow-lg shadow-primary/20" type="submit">
+            立即登录
+          </button>
+</form>
+</section>
+<!-- END: LoginForm -->
+<!-- BEGIN: RegisterForm -->
+<section class="tab-content" data-purpose="register-form-section" id="registerContent">
+<form class="space-y-4" onsubmit="return false;">
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider" for="reg-username">用户名</label>
+<input class="w-full bg-dark-input border-none rounded-custom focus:ring-2 focus:ring-primary text-white py-3 px-4 transition-all" id="reg-username" placeholder="设置您的用户名" type="text"/>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider" for="reg-email">电子邮箱</label>
+<input class="w-full bg-dark-input border-none rounded-custom focus:ring-2 focus:ring-primary text-white py-3 px-4 transition-all" id="reg-email" placeholder="yourname@email.com" type="email"/>
+</div>
+<div class="space-y-1">
+<label class="block text-xs font-semibold text-gray-400 uppercase tracking-wider" for="reg-password">设置密码</label>
+<div class="relative">
+<input class="w-full bg-dark-input border-none rounded-custom focus:ring-2 focus:ring-primary text-white py-3 px-4 pr-10 transition-all" id="reg-password" placeholder="至少8位字符" type="password"/>
+</div>
+<!-- Password strength indicator (Visual UI Only) -->
+<div class="flex gap-1 mt-2">
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-primary rounded-full"></div>
+<div class="h-1 flex-1 bg-white/10 rounded-full"></div>
+<div class="h-1 flex-1 bg-white/10 rounded-full"></div>
+</div>
+<p class="text-[10px] text-gray-500 mt-1">强度：中等</p>
+</div>
+<div class="text-[11px] text-gray-500 leading-relaxed">
+            点击注册即代表您同意我们的 <a class="text-primary underline" href="#">服务条款</a> 和 <a class="text-primary underline" href="#">隐私政策</a>。
+          </div>
+<button class="w-full bg-primary hover:bg-opacity-90 text-white font-bold py-3 rounded-custom transition-all shadow-lg shadow-primary/20" type="submit">
+            创建账户
+          </button>
+</form>
+</section>
+<!-- END: RegisterForm -->
+<!-- BEGIN: SocialLogin -->
+<div class="mt-8" data-purpose="social-auth-section">
+<div class="relative flex items-center py-2">
+<div class="flex-grow border-t border-white/5"></div>
+<span class="flex-shrink mx-4 text-xs text-gray-500 uppercase">第三方快速登录</span>
+<div class="flex-grow border-t border-white/5"></div>
+</div>
+<div class="grid grid-cols-3 gap-4 mt-6">
+<button class="flex items-center justify-center py-2 bg-white/5 hover:bg-white/10 rounded-custom border border-white/5 transition-all" title="WeChat">
+<svg class="w-6 h-6 text-gray-400" fill="currentColor" viewbox="0 0 24 24">
+<path d="M8.22 13.91c.41 0 .74-.32.74-.72s-.33-.72-.74-.72c-.4 0-.73.32-.73.72s.33.72.73.72zm4.19 0c.41 0 .74-.32.74-.72s-.33-.72-.74-.72c-.4 0-.73.32-.73.72s.32.72.73.72zm7.14-1.95c0-3.32-3.1-6.02-6.93-6.02-3.83 0-6.94 2.7-6.94 6.02 0 3.03 2.58 5.54 6.05 5.95l.1.01.27.81c.06.18.14.35.23.51l.24.41c.07.12.18.23.31.3.14.07.31.06.45-.02l1.66-.99.55-.33.64.08c.13.02.26.03.39.03 3.83 0 6.94-2.67 6.94-6zm-1.39 6.27l-.61.36-.2.62c-.11.36-.26.71-.43 1.04-.08.15-.22.25-.38.28-.16.03-.32-.01-.45-.11l-.22-.16c-.1-.08-.22-.12-.34-.13l-1.42-.11c-1.12.35-2.31.54-3.53.54-5.26 0-9.53-3.66-9.53-8.17 0-4.51 4.27-8.17 9.53-8.17s9.53 3.66 9.53 8.17c0 2.29-1.11 4.36-2.95 5.84z"></path>
+</svg>
+</button>
+<button class="flex items-center justify-center py-2 bg-white/5 hover:bg-white/10 rounded-custom border border-white/5 transition-all" title="Github">
+<svg class="w-6 h-6 text-gray-400" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"></path>
+</svg>
+</button>
+<button class="flex items-center justify-center py-2 bg-white/5 hover:bg-white/10 rounded-custom border border-white/5 transition-all" title="Apple">
+<svg class="w-6 h-6 text-gray-400" fill="currentColor" viewbox="0 0 24 24">
+<path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2.044-.156-3.03.947-3.21.947zm1.751-4.706c.832-1.027 1.39-2.454 1.235-3.89-1.235.052-2.73.818-3.613 1.857-.79.922-1.48 2.364-1.296 3.76 1.378.104 2.766-.728 3.674-1.727z"></path>
+</svg>
+</button>
+</div>
+</div>
+<!-- END: SocialLogin -->
+</div>
+<!-- Footer Copyright -->
+<footer class="p-6 text-center border-t border-white/5">
+<p class="text-[10px] text-gray-600 tracking-widest uppercase">© 2023 Identity Auth Services. All Rights Reserved.</p>
+</footer>
+</main>
+<!-- END: AuthCard -->
+<script data-purpose="tab-switcher-logic">
+    /**
+     * Handles switching between Login and Register tabs
+     * @param {string} mode - 'login' or 'register'
+     */
+    function switchTab(mode) {
+      const loginTabBtn = document.getElementById('loginTabBtn');
+      const registerTabBtn = document.getElementById('registerTabBtn');
+      const loginContent = document.getElementById('loginContent');
+      const registerContent = document.getElementById('registerContent');
+
+      if (mode === 'login') {
+        loginTabBtn.classList.add('active', 'text-primary');
+        loginTabBtn.classList.remove('text-gray-500');
+        registerTabBtn.classList.remove('active', 'text-primary');
+        registerTabBtn.classList.add('text-gray-500');
+        
+        loginContent.classList.add('active');
+        registerContent.classList.remove('active');
+      } else {
+        registerTabBtn.classList.add('active', 'text-primary');
+        registerTabBtn.classList.remove('text-gray-500');
+        loginTabBtn.classList.remove('active', 'text-primary');
+        loginTabBtn.classList.add('text-gray-500');
+        
+        registerContent.classList.add('active');
+        loginContent.classList.remove('active');
+      }
+    }
+
+    /**
+     * Toggles the visibility of password input
+     * @param {string} inputId - The ID of the input element
+     */
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    }
+  </script>
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_12.js" defer></script>
+</body></html>

@@ -1,0 +1,304 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>系统配置中心 - System Settings</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            darkBg: '#111317',
+            darkCard: '#1e293b',
+            darkBorder: '#334155'
+          },
+          borderRadius: {
+            'custom': '8px',
+          },
+          fontFamily: {
+            garamond: ['"EB Garamond"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="global-styles">
+    body {
+      background-color: #111317;
+      color: #f1f5f9;
+      font-family: 'EB Garamond', serif;
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111317;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 10px;
+    }
+    /* Tab Active Indicator Simulation */
+    .tab-active {
+      color: #d4a373;
+      border-bottom: 2px solid #d4a373;
+    }
+  </style>
+<style data-purpose="form-elements">
+    /* Custom Switch Style */
+    .switch-checkbox:checked + .switch-label {
+      background-color: #d4a373;
+    }
+    .switch-checkbox:checked + .switch-label .switch-dot {
+      transform: translateX(100%);
+    }
+    /* Custom Slider Style */
+    input[type=range] {
+      accent-color: #d4a373;
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+<!-- BEGIN: ConfigCenterContainer -->
+<main class="max-w-6xl mx-auto bg-darkCard border border-darkBorder rounded-custom shadow-2xl overflow-hidden" data-purpose="main-config-wrapper">
+<!-- BEGIN: HeaderSection -->
+<header class="p-6 border-b border-darkBorder bg-darkCard/50">
+<h1 class="text-3xl font-bold text-white tracking-tight">系统配置中心</h1>
+<p class="text-slate-400 mt-1">管理全局系统参数、模型供应商及工作流执行逻辑</p>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: TabsNavigation -->
+<nav class="flex border-b border-darkBorder px-6 bg-darkCard/30" data-purpose="navigation-tabs">
+<button class="tab-active py-4 px-6 text-sm font-medium transition-colors hover:text-primary" id="tab-general" onclick="switchTab('general')">通用设置</button>
+<button class="py-4 px-6 text-sm font-medium text-slate-400 transition-colors hover:text-primary" id="tab-llm" onclick="switchTab('llm')">模型供应商 (LLM)</button>
+<button class="py-4 px-6 text-sm font-medium text-slate-400 transition-colors hover:text-primary" id="tab-workflow" onclick="switchTab('workflow')">工作流配置</button>
+</nav>
+<!-- END: TabsNavigation -->
+<!-- BEGIN: ContentArea -->
+<div class="p-8">
+<!-- BEGIN: GeneralSettingsPanel -->
+<section class="space-y-8 block" data-purpose="general-settings" id="panel-general">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+<div class="space-y-4">
+<label class="block text-sm font-semibold text-slate-300">系统显示名称</label>
+<input class="w-full bg-darkBg border border-darkBorder rounded-custom p-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none" type="text" value="Enterprise AI Engine"/>
+</div>
+<div class="space-y-4">
+<label class="block text-sm font-semibold text-slate-300">全局语言 (Language)</label>
+<select class="w-full bg-darkBg border border-darkBorder rounded-custom p-3 focus:ring-2 focus:ring-primary focus:border-transparent outline-none appearance-none">
+<option>简体中文 (zh-CN)</option>
+<option>English (en-US)</option>
+<option>日本語 (ja-JP)</option>
+</select>
+</div>
+</div>
+<div class="p-4 bg-primary/10 border-l-4 border-primary rounded-r-custom" data-purpose="alert-box">
+<div class="flex items-center">
+<svg class="w-5 h-5 text-primary mr-3" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-sm text-slate-200">修改通用设置可能需要重新启动系统服务以生效。</span>
+</div>
+</div>
+<div class="flex items-center justify-between p-4 bg-darkBg border border-darkBorder rounded-custom">
+<div>
+<h4 class="font-medium text-white">调试模式</h4>
+<p class="text-xs text-slate-400">启用后将在控制台输出详细的运行日志</p>
+</div>
+<div class="relative inline-block w-12 mr-2 align-middle select-none transition duration-200 ease-in">
+<input checked="" class="switch-checkbox absolute block w-6 h-6 rounded-full bg-white border-4 border-slate-600 appearance-none cursor-pointer focus:outline-none transition-transform duration-200" id="toggle-debug" name="toggle" type="checkbox"/>
+<label class="switch-label block overflow-hidden h-6 rounded-full bg-slate-600 cursor-pointer" for="toggle-debug"></label>
+</div>
+</div>
+</section>
+<!-- END: GeneralSettingsPanel -->
+<!-- BEGIN: LLMProvidersPanel -->
+<section class="space-y-6 hidden" data-purpose="llm-providers" id="panel-llm">
+<div class="flex justify-between items-center mb-4">
+<h3 class="text-xl font-semibold">服务供应商列表</h3>
+<button class="bg-primary hover:bg-opacity-90 text-white px-4 py-2 rounded-custom text-sm font-medium flex items-center">
+<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            添加供应商
+          </button>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-darkBorder text-slate-400 text-sm">
+<th class="pb-3 font-normal">供应商</th>
+<th class="pb-3 font-normal">基础 URL</th>
+<th class="pb-3 font-normal">状态</th>
+<th class="pb-3 font-normal">配额消耗</th>
+<th class="pb-3 font-normal text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-darkBorder">
+<tr class="hover:bg-darkBg/50 transition-colors">
+<td class="py-4">
+<div class="flex items-center">
+<div class="w-8 h-8 bg-slate-700 rounded-full mr-3 flex items-center justify-center text-xs">OA</div>
+<span class="font-medium">OpenAI (GPT-4)</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-400 italic">https://api.openai.com/v1</td>
+<td class="py-4">
+<span class="px-2 py-1 bg-green-500/20 text-green-400 text-xs rounded-full">已连接</span>
+</td>
+<td class="py-4">
+<div class="w-32 h-2 bg-slate-700 rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 65%"></div>
+</div>
+</td>
+<td class="py-4 text-right">
+<button class="text-slate-400 hover:text-white mr-3">配置</button>
+<button class="text-red-400 hover:text-red-300">停用</button>
+</td>
+</tr>
+<tr class="hover:bg-darkBg/50 transition-colors">
+<td class="py-4">
+<div class="flex items-center">
+<div class="w-8 h-8 bg-slate-700 rounded-full mr-3 flex items-center justify-center text-xs">AN</div>
+<span class="font-medium">Anthropic (Claude)</span>
+</div>
+</td>
+<td class="py-4 text-sm text-slate-400 italic">https://api.anthropic.com</td>
+<td class="py-4">
+<span class="px-2 py-1 bg-yellow-500/20 text-yellow-400 text-xs rounded-full">需授权</span>
+</td>
+<td class="py-4">
+<div class="w-32 h-2 bg-slate-700 rounded-full">
+<div class="bg-primary h-full rounded-full" style="width: 0%"></div>
+</div>
+</td>
+<td class="py-4 text-right">
+<button class="text-slate-400 hover:text-white mr-3">配置</button>
+<button class="text-red-400 hover:text-red-300">移除</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: LLMProvidersPanel -->
+<!-- BEGIN: WorkflowSettingsPanel -->
+<section class="space-y-10 hidden" data-purpose="workflow-config" id="panel-workflow">
+<div class="grid grid-cols-1 gap-10">
+<!-- Slider Group -->
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<label class="text-slate-300 font-medium">最大并行并发数 (Max Concurrency)</label>
+<span class="px-3 py-1 bg-darkBg border border-darkBorder rounded text-primary font-mono" id="concurrency-val">16</span>
+</div>
+<input class="w-full h-2 bg-slate-700 rounded-lg cursor-pointer" max="64" min="1" oninput="document.getElementById('concurrency-val').innerText = this.value" type="range" value="16"/>
+<div class="flex justify-between text-xs text-slate-500">
+<span>1</span>
+<span>32</span>
+<span>64</span>
+</div>
+</div>
+<div class="space-y-6">
+<div class="flex justify-between items-center">
+<label class="text-slate-300 font-medium">工作流超市缓存时长 (Minutes)</label>
+<span class="px-3 py-1 bg-darkBg border border-darkBorder rounded text-primary font-mono" id="cache-val">300</span>
+</div>
+<input class="w-full h-2 bg-slate-700 rounded-lg cursor-pointer" max="1440" min="60" oninput="document.getElementById('cache-val').innerText = this.value" step="60" type="range" value="300"/>
+<div class="flex justify-between text-xs text-slate-500">
+<span>1h</span>
+<span>12h</span>
+<span>24h</span>
+</div>
+</div>
+<!-- Configuration Table -->
+<div class="space-y-4">
+<label class="text-slate-300 font-medium">节点超时策略 (Node Timeout Policy)</label>
+<div class="border border-darkBorder rounded-custom overflow-hidden">
+<div class="bg-darkBg/50 p-4 border-b border-darkBorder grid grid-cols-3 text-xs font-bold uppercase tracking-wider text-slate-500">
+<div>节点类型</div>
+<div>默认超时 (s)</div>
+<div>重试机制</div>
+</div>
+<div class="divide-y divide-darkBorder">
+<div class="p-4 grid grid-cols-3 items-center">
+<div class="text-sm">HTTP Request</div>
+<input class="w-20 bg-darkBg border border-darkBorder rounded p-1 text-center text-sm focus:border-primary outline-none" type="number" value="30"/>
+<div>
+<select class="bg-darkBg border border-darkBorder rounded p-1 text-xs outline-none">
+<option>指数退避</option>
+<option>立即重试</option>
+<option>无</option>
+</select>
+</div>
+</div>
+<div class="p-4 grid grid-cols-3 items-center">
+<div class="text-sm">LLM Processing</div>
+<input class="w-20 bg-darkBg border border-darkBorder rounded p-1 text-center text-sm focus:border-primary outline-none" type="number" value="120"/>
+<div>
+<select class="bg-darkBg border border-darkBorder rounded p-1 text-xs outline-none">
+<option>指数退避</option>
+<option>立即重试</option>
+<option>无</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: WorkflowSettingsPanel -->
+</div>
+<!-- END: ContentArea -->
+<!-- BEGIN: FooterActions -->
+<footer class="p-6 border-t border-darkBorder bg-darkBg/20 flex justify-end space-x-4">
+<button class="px-6 py-2 border border-darkBorder rounded-custom text-slate-400 hover:bg-slate-800 transition-colors">
+        重置
+      </button>
+<button class="px-8 py-2 bg-primary hover:bg-opacity-90 text-white font-semibold rounded-custom shadow-lg shadow-primary/20 transition-all active:scale-95">
+        保存更改
+      </button>
+</footer>
+<!-- END: FooterActions -->
+</main>
+<!-- END: ConfigCenterContainer -->
+<script data-purpose="tab-switcher">
+    /**
+     * Handles switching between configuration tabs
+     * @param {string} tabId - The ID of the tab to activate
+     */
+    function switchTab(tabId) {
+      // Get all panels and tabs
+      const panels = ['general', 'llm', 'workflow'];
+      
+      panels.forEach(id => {
+        const panel = document.getElementById(`panel-${id}`);
+        const tab = document.getElementById(`tab-${id}`);
+        
+        if (id === tabId) {
+          panel.classList.remove('hidden');
+          panel.classList.add('block');
+          tab.classList.add('tab-active');
+          tab.classList.remove('text-slate-400');
+        } else {
+          panel.classList.add('hidden');
+          panel.classList.remove('block');
+          tab.classList.remove('tab-active');
+          tab.classList.add('text-slate-400');
+        }
+      });
+    }
+  </script>
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_10.js" defer></script>
+</body></html>

@@ -1,0 +1,326 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>商品管理中心 - 详情视图</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            dark: {
+              900: '#111317',
+              800: '#1e293b',
+              700: '#334155',
+              600: '#475569',
+            }
+          },
+          borderRadius: {
+            'custom': '8px',
+          },
+          fontFamily: {
+            'garamond': ['EB Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="global-styles">
+    body {
+      background-color: #111317; /* Dark background per THEME_1 */
+      color: #e2e8f0;
+      font-family: 'EB Garamond', serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background-color: #334155;
+      border-radius: 10px;
+    }
+    /* Animate modal entrance */
+    .modal-enter {
+      animation: fadeIn 0.3s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to { opacity: 1; transform: scale(1); }
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header class="border-b border-slate-700 bg-dark-800 sticky top-0 z-50 px-6 py-4 flex justify-between items-center" data-purpose="main-navigation">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center text-white font-bold text-xl">
+        品
+      </div>
+<h1 class="text-2xl font-bold tracking-tight">商品管理中心 <span class="text-sm font-normal text-slate-400 ml-2">Product Management</span></h1>
+</div>
+<div class="flex items-center gap-4">
+<div class="relative">
+<input class="bg-dark-700 border-none rounded-custom px-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary text-slate-200" placeholder="搜索商品名称/编号..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-opacity-90 transition-all text-white px-4 py-2 rounded-custom text-sm font-medium">
+        + 新增商品
+      </button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="p-6">
+<!-- BEGIN: DashboardStats -->
+<section class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8" data-purpose="stats-overview">
+<div class="bg-dark-800 p-6 rounded-custom border border-slate-700 shadow-lg">
+<p class="text-slate-400 text-sm">在售商品</p>
+<p class="text-3xl font-bold text-primary mt-1">1,284</p>
+</div>
+<div class="bg-dark-800 p-6 rounded-custom border border-slate-700 shadow-lg">
+<p class="text-slate-400 text-sm">库存预警</p>
+<p class="text-3xl font-bold text-orange-400 mt-1">12</p>
+</div>
+<div class="bg-dark-800 p-6 rounded-custom border border-slate-700 shadow-lg">
+<p class="text-slate-400 text-sm">待审核</p>
+<p class="text-3xl font-bold text-blue-400 mt-1">45</p>
+</div>
+<div class="bg-dark-800 p-6 rounded-custom border border-slate-700 shadow-lg">
+<p class="text-slate-400 text-sm">今日销量</p>
+<p class="text-3xl font-bold text-emerald-400 mt-1">¥ 52,400</p>
+</div>
+</section>
+<!-- END: DashboardStats -->
+<!-- BEGIN: ProductGrid -->
+<section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" data-purpose="product-list-grid">
+<!-- Product Card 1 -->
+<div class="bg-dark-800 rounded-custom border border-slate-700 overflow-hidden hover:border-primary transition-colors cursor-pointer group" onclick="openModal('modal-product-1')">
+<div class="h-48 bg-slate-700 relative overflow-hidden">
+<img alt="商品图片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBw9EZlz_UdOCdGgtl-zRi7DL2XLFMTW6-jkE0W1S-xWVUv-k6xj-WY3Vms4bGPIhL0EIMLunnMykjP9LcX1a49Ii9yeyIwI41d6kJt25Fd9DcAVtsne3Hg2uNjsluMpGbNvVEq8pH7zCFEFm1KwL6JQTn71IELQnEz0KEHnvHItZXOYU1qIMlo11o5xDNhc0EWJiLXzlvgkmlUM2Y3ud-y6V7bb-Ns6PqzQXVk_Z24DNOT3wN6PZkC2w2T4PGIdk6wQKGt1TC3_e0"/>
+<span class="absolute top-2 right-2 bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded border border-emerald-500/50">在售</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg truncate">极简智能手表 Series 7</h3>
+<span class="text-primary font-bold">¥ 2,999</span>
+</div>
+<p class="text-slate-400 text-sm line-clamp-2 mb-4 leading-relaxed">搭载全新自研芯片，支持全天候健康监测，超长续航30天。</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">智能穿戴</span>
+<span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">健康监测</span>
+</div>
+</div>
+</div>
+<!-- Product Card 2 -->
+<div class="bg-dark-800 rounded-custom border border-slate-700 overflow-hidden hover:border-primary transition-colors cursor-pointer group">
+<div class="h-48 bg-slate-700 relative overflow-hidden">
+<img alt="商品图片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB2Jiu3aHCR7uXXdxq02Ye6kli42dVaIsz6wCzGx9mt1PEY8nGTy99XC0cApcXij1kSTgg33blxpmNK_0FxaUsxtKtwAJ-vaMCLg-GaXvDWmP7ghL6Qzi-_HdDNwZVnNdA8lUHJi_wJzGgbclQxvAH6AyX0NrNF1Zy2PAX5aDcR8OcyEoMjVhasRO3yhM74bGkNahxYAMbCYDeRhd72L3QamUg0fgKeKoMVnl9MbP-dnwvWLCyZlfXY0tSKsrUFIgX--dIO2E8fuEo"/>
+<span class="absolute top-2 right-2 bg-emerald-500/20 text-emerald-400 text-xs px-2 py-1 rounded border border-emerald-500/50">在售</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg truncate">主动降噪蓝牙耳机 Pro</h3>
+<span class="text-primary font-bold">¥ 1,499</span>
+</div>
+<p class="text-slate-400 text-sm line-clamp-2 mb-4 leading-relaxed">40dB深度降噪，Hi-Res无线音频认证，人体工学设计。</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">音频设备</span>
+<span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">降噪</span>
+</div>
+</div>
+</div>
+<!-- Product Card 3 -->
+<div class="bg-dark-800 rounded-custom border border-slate-700 overflow-hidden hover:border-primary transition-colors cursor-pointer group">
+<div class="h-48 bg-slate-700 relative overflow-hidden">
+<img alt="商品图片" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNzn2FoZklN6R9SQ7d69f8bBqfOn5UB8EwZYwX2i_NqfQWBUpo1EFMTzFcgnSKf_JHX5k3o8xI08oqn7n1AceWSCJmxxtFYffgdHO_FXq2KcefTT_DKl5tgqlCLorwzPQ30urfKciyF_0N4sqkDRO0AOZ-ltR2hHMEfX4UjC1c10mhtyb_4MUTcTExPZ0zFWAQXCc5APTxt1TwgANENU47pQqtvIAvc8EbJrAmVQ45hHPtvRLS8cmQ6oKA40a6zw-3tXhgMNZpQlc"/>
+<span class="absolute top-2 right-2 bg-orange-500/20 text-orange-400 text-xs px-2 py-1 rounded border border-orange-500/50">库存紧张</span>
+</div>
+<div class="p-4">
+<div class="flex justify-between items-start mb-2">
+<h3 class="font-bold text-lg truncate">人体工学办公椅 S1</h3>
+<span class="text-primary font-bold">¥ 899</span>
+</div>
+<p class="text-slate-400 text-sm line-clamp-2 mb-4 leading-relaxed">全网透气设计，多维度可调腰托，保护您的脊椎健康。</p>
+<div class="flex flex-wrap gap-2">
+<span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">家居办公</span>
+<span class="bg-slate-700 text-slate-300 text-[10px] px-2 py-0.5 rounded">人体工学</span>
+</div>
+</div>
+</div>
+<!-- Product Card 4 (Placeholder) -->
+<div class="bg-dark-800 rounded-custom border border-dashed border-slate-600 flex flex-col items-center justify-center p-6 text-slate-500 hover:text-primary hover:border-primary transition-all cursor-pointer">
+<svg class="h-12 w-12 mb-2" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="font-medium">添加更多商品</span>
+</div>
+</section>
+<!-- END: ProductGrid -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: ProductDetailModal -->
+<div class="fixed inset-0 z-[100] hidden flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm" data-purpose="product-detail-overlay" id="modal-product-1">
+<div class="bg-dark-800 w-full max-w-4xl max-h-[90vh] rounded-custom shadow-2xl overflow-hidden flex flex-col modal-enter">
+<!-- Modal Header -->
+<div class="flex justify-between items-center p-6 border-b border-slate-700">
+<h2 class="text-xl font-bold flex items-center gap-2">
+          商品详情 <span class="text-xs font-normal text-slate-400 bg-slate-700 px-2 py-0.5 rounded">ID: PRD-2023-088</span>
+</h2>
+<button class="text-slate-400 hover:text-white transition-colors" onclick="closeModal('modal-product-1')">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Modal Body -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+<div class="grid grid-cols-1 lg:grid-cols-5 gap-8">
+<!-- Left: Image Gallery -->
+<div class="lg:col-span-2 space-y-4">
+<img alt="主图" class="w-full rounded-custom border border-slate-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBTMqfbDHxmeVi_DkgsAFaUj5K4-EnOgRRnzXNddEzZRXOoGFNQbhgPKuR8o_5r_8BHI-UY95weUAb2lYDQ4PqfDkozwJCIzSQc1kVUM07nyQLBv1I_yzhWlhnsY3rxaMMwUIIppwDae4BoO5S0wmV_cekCRn_I203Mlt7gDsDfrUf6NChM8U2BCGqrcX5jeEhNHFYi1MTZdm1_H_SermU0H1c-q8l_Hm38bi0suoUkc9mqE3T2S9u-MQI36NpkKDBxIqMbPXjxfac"/>
+<div class="grid grid-cols-4 gap-2">
+<img class="rounded border border-primary/50 cursor-pointer" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCY5FqqFirffF02E0XdB5_hw6CuCAWlXxPqZ5CDstkjAMMKYbIQg1xWpWxFBpx2ozrfvSC0ZBP8NK7poCb0qRPIk9DrKE88EVWilDauIPNqO88hVcm_W9wyOXUvs5ke-lbSpH-Kr-W4A0jPxiyOz3IVrpGF3-WPH2aeJC1JdcgZ-63ILyfxYgQjXC0-9f35NFD37l7j4nL_MhGpJKDXBcnoK2IdAB5_WI1Pn90T7wtttlPZXSNSW_ehYfHoGNALiNk7m8jGHQFokp8"/>
+<img class="rounded border border-slate-700 cursor-pointer opacity-60 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvEFcCe2ekI0d_S49TL5elr4lK5oxn58H6allGy0UcIpLKVSOVQHMMHPgmtlYZZA7JYO1SgZYNwWOrQyolK8DhM3q22UgtDFho-x9LcgHFwFwQGKKrrJ2RVyRtgyqmxcgXtgSWAnFN28VQvZFhMcZdd4kAo_Q-LR-I6qz8-ecPCrD63zow9Pescx0l0j6M4PHEr52xxZZk4lmTrRyu2buxObmFrkyKGseEukcmyD32rQhxCchZu8gxp1n513FJUEp181sramMcrX0"/>
+<img class="rounded border border-slate-700 cursor-pointer opacity-60 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAOwXlKV4Y1r6lz6p6hcJRbru6Gw99FG3x_Fts0881gqZau7efTvGj6Un-CvMXCfZSBjjtk93ZqaG4vmXywzyRhPsB1R0Mf9xbOKwjfJci_5lDWXJIwjgIPtDFWj_R2dfpDiEwx77dOGEzzmZXT1uL-KTm5tfQ6SjiM-COwKxAOFAhkZ1ALyBNK1tnwEdWMJyXnmz_TlpKWdJLuvo3BzWR0t3WfR9HB6OlNZNDFEpCe10lywRRcoLuFARmKeqQOmYzGbY9HvU070VY"/>
+<img class="rounded border border-slate-700 cursor-pointer opacity-60 hover:opacity-100" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_XCay_ToH-NR1MkVJUjsdtpcXsiXZZG7HXA0Q-iCQnhAixkFyoB7ehvjmvLDxUuzrN3TFwFS9ovztUUZM4BBbM9iMfnnDw5tbPAGJ9AKy0k-vo9lm7X7LGJDbw4-D0jF-c-7Q0lI8NIWC8Ps3OWOPGCjPoOmChVBzKaKvbRFpSeF4rGNWlalBWVoVhoLJmLyLjpg7hDgZDwNpDDKGvXwYcggnkcF976FgfRuqymDfpOCxxcJwaOUOznGekKYSGTfxIyZiLzIAT8Q"/>
+</div>
+</div>
+<!-- Right: Detailed Info -->
+<div class="lg:col-span-3">
+<div class="mb-6">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-primary text-white text-[10px] px-2 py-0.5 rounded font-bold uppercase tracking-wider">NEW</span>
+<span class="text-slate-400 text-sm">分类：智能数码 / 智能手表</span>
+</div>
+<h1 class="text-3xl font-bold mb-2">极简智能手表 Series 7</h1>
+<p class="text-slate-400 leading-relaxed italic">"重新定义你的智能生活，触碰未来的每一刻。"</p>
+</div>
+<div class="grid grid-cols-2 gap-y-4 text-sm border-t border-slate-700 pt-6">
+<div class="text-slate-400">商品售价: <span class="text-white font-semibold ml-2 text-lg">¥ 2,999.00</span></div>
+<div class="text-slate-400">划线价: <span class="text-slate-500 line-through ml-2">¥ 3,499.00</span></div>
+<div class="text-slate-400">库存状态: <span class="text-emerald-400 ml-2">充裕 (824 件)</span></div>
+<div class="text-slate-400">商品品牌: <span class="text-white ml-2">TechMinimal™</span></div>
+</div>
+<!-- BEGIN: SellingPoints -->
+<div class="mt-8 p-4 bg-slate-900/50 rounded-custom border border-slate-700" data-purpose="selling-points">
+<h3 class="text-primary font-bold text-sm mb-3 flex items-center gap-2">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M13 10V3L4 14h7v7l9-11h-7z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+                卖点提炼
+              </h3>
+<ul class="space-y-2">
+<li class="flex items-start gap-2 text-sm">
+<span class="text-primary mt-0.5">•</span>
+<p><span class="text-slate-200 font-medium">极致工艺：</span> 采用航空级钛金属表壳，镜面采用蓝宝石玻璃。</p>
+</li>
+<li class="flex items-start gap-2 text-sm">
+<span class="text-primary mt-0.5">•</span>
+<p><span class="text-slate-200 font-medium">智慧健康：</span> 独家AI算法支持心电、血氧、睡眠深度监测。</p>
+</li>
+<li class="flex items-start gap-2 text-sm">
+<span class="text-primary mt-0.5">•</span>
+<p><span class="text-slate-200 font-medium">超长待机：</span> 优化电源管理，普通模式支持30天连续工作。</p>
+</li>
+</ul>
+</div>
+<!-- END: SellingPoints -->
+</div>
+</div>
+<!-- Description List Section -->
+<div class="mt-10 border-t border-slate-700 pt-8" data-purpose="product-specifications">
+<h3 class="text-lg font-bold mb-6 flex items-center gap-2">
+<div class="w-1 h-5 bg-primary rounded-full"></div>
+            规格参数
+          </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-4">
+<div class="flex justify-between border-b border-slate-800 pb-2">
+<span class="text-slate-500 text-sm">屏幕尺寸</span>
+<span class="text-slate-200 text-sm">1.57 英寸 Retina OLED</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-2">
+<span class="text-slate-500 text-sm">连接技术</span>
+<span class="text-slate-200 text-sm">Bluetooth 5.3 / Wi-Fi / NFC</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-2">
+<span class="text-slate-500 text-sm">防水等级</span>
+<span class="text-slate-200 text-sm">50米防水 (WR50)</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-2">
+<span class="text-slate-500 text-sm">传感器</span>
+<span class="text-slate-200 text-sm">加速度计, 陀螺仪, 环境光</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-2">
+<span class="text-slate-500 text-sm">机身重量</span>
+<span class="text-slate-200 text-sm">38.8g (不含表带)</span>
+</div>
+<div class="flex justify-between border-b border-slate-800 pb-2">
+<span class="text-slate-500 text-sm">操作系统</span>
+<span class="text-slate-200 text-sm">MinOS v4.0</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="p-6 border-t border-slate-700 bg-dark-900 flex justify-end gap-3">
+<button class="px-6 py-2 rounded-custom border border-slate-600 text-slate-300 hover:bg-slate-700 transition-all text-sm" onclick="closeModal('modal-product-1')">
+          关闭
+        </button>
+<button class="px-6 py-2 rounded-custom bg-primary text-white hover:bg-opacity-90 transition-all text-sm font-medium">
+          编辑商品
+        </button>
+</div>
+</div>
+</div>
+<!-- END: ProductDetailModal -->
+<!-- BEGIN: Scripts -->
+<script data-purpose="modal-logic">
+    function openModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden'; // Prevent scroll
+    }
+
+    function closeModal(modalId) {
+      const modal = document.getElementById(modalId);
+      modal.classList.add('hidden');
+      document.body.style.overflow = ''; // Restore scroll
+    }
+
+    // Close modal on escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modals = document.querySelectorAll('[id^="modal-"]');
+        modals.forEach(modal => {
+          if (!modal.classList.contains('hidden')) {
+            closeModal(modal.id);
+          }
+        });
+      }
+    });
+
+    // Close on backdrop click
+    window.onclick = function(event) {
+      const modals = document.querySelectorAll('[id^="modal-"]');
+      modals.forEach(modal => {
+        if (event.target == modal) {
+          closeModal(modal.id);
+        }
+      });
+    }
+  </script>
+<!-- END: Scripts -->
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_6.js" defer></script>
+</body></html>

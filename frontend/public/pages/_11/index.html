@@ -1,0 +1,343 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>深度数据分析页 - Dashboard</title>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            dark: '#0a0a0a',
+            surface: '#141414',
+            border: '#262626',
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'serif'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<!-- Custom Styles for Themes and Overrides -->
+<style data-purpose="global-typography">
+    body {
+      background-color: #0a0a0a;
+      color: #e5e7eb;
+      font-family: 'EB Garamond', serif;
+    }
+    /* Ant Design inspired scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+  </style>
+<style data-purpose="component-styling">
+    .card-gradient {
+      background: linear-gradient(145deg, #1a1a1a 0%, #141414 100%);
+      border: 1px solid #262626;
+    }
+    .stat-value {
+      color: #d4a373;
+      text-shadow: 0 0 10px rgba(212, 163, 115, 0.2);
+    }
+    .active-tab {
+      border-bottom: 2px solid #d4a373;
+      color: #d4a373;
+    }
+    .chart-placeholder {
+      background: repeating-linear-gradient(
+        45deg,
+        #1a1a1a,
+        #1a1a1a 10px,
+        #1d1d1d 10px,
+        #1d1d1d 20px
+      );
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-50 bg-dark/80 backdrop-blur-md border-b border-border px-6 py-4 flex justify-between items-center" data-purpose="main-navigation">
+<div class="flex items-center gap-4">
+<div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center">
+<svg class="h-6 w-6 text-dark" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div>
+<h1 class="text-xl font-bold tracking-tight">深度数据分析系统</h1>
+<p class="text-xs text-gray-500 uppercase tracking-widest">Advanced Data Insights Engine</p>
+</div>
+</div>
+<nav class="hidden md:flex items-center gap-8">
+<a class="active-tab py-1 text-sm font-medium" href="#">实时概览</a>
+<a class="text-gray-400 hover:text-primary transition-colors text-sm font-medium" href="#">行为轨迹</a>
+<a class="text-gray-400 hover:text-primary transition-colors text-sm font-medium" href="#">转化分析</a>
+<a class="text-gray-400 hover:text-primary transition-colors text-sm font-medium" href="#">报告导出</a>
+</nav>
+<div class="flex items-center gap-4">
+<button class="px-4 py-2 border border-border rounded-custom text-sm hover:border-primary transition-all">
+        刷新数据
+      </button>
+<div class="w-8 h-8 rounded-full bg-gray-700 border border-border overflow-hidden">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAnz9L1M7vZs_hciW9T7-jbJErFYP2eHCmuFxl0TzIMDUz3qxn2-Y_BUXgHnsRXyc2RcwUHKu0LQpTKxF3hHi2t--CMmOOv0W4mh-zhFg5kZabvJNoGTKBj3erEtV8NUh_kZjnQpIQRAIdJ3T-TpqX4WB4OPj9ynjmq62tZ15bDt_7aLMSF3RXNwXqbGCZr64GBlrbVx5dmhTE_1_lwsXjX9zhyL_o0j42WF7bkSvzjwGNsfTu8Quth2t5qomza9iaAuNeTyWSh91E"/>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainContent -->
+<main class="p-6 max-w-[1600px] mx-auto space-y-6">
+<!-- BEGIN: StatisticCards -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" data-purpose="top-statistics">
+<!-- Stat Item 1 -->
+<div class="card-gradient p-6 rounded-custom shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="text-gray-400 text-sm">今日总访客数</span>
+<span class="text-green-500 text-xs font-bold">+12.5% ↑</span>
+</div>
+<div class="text-3xl font-bold stat-value">128,492</div>
+<div class="mt-4 w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 65%"></div>
+</div>
+</div>
+<!-- Stat Item 2 -->
+<div class="card-gradient p-6 rounded-custom shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="text-gray-400 text-sm">平均停留时长</span>
+<span class="text-red-500 text-xs font-bold">-2.1% ↓</span>
+</div>
+<div class="text-3xl font-bold stat-value">04:22</div>
+<div class="mt-4 w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 42%"></div>
+</div>
+</div>
+<!-- Stat Item 3 -->
+<div class="card-gradient p-6 rounded-custom shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="text-gray-400 text-sm">核心转化率</span>
+<span class="text-green-500 text-xs font-bold">+5.4% ↑</span>
+</div>
+<div class="text-3xl font-bold stat-value">8.62%</div>
+<div class="mt-4 w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="bg-primary h-full" style="width: 86%"></div>
+</div>
+</div>
+<!-- Stat Item 4 -->
+<div class="card-gradient p-6 rounded-custom shadow-lg">
+<div class="flex justify-between items-start mb-4">
+<span class="text-gray-400 text-sm">异常告警数量</span>
+<span class="text-gray-500 text-xs font-bold">持平 -</span>
+</div>
+<div class="text-3xl font-bold stat-value">3</div>
+<div class="mt-4 w-full h-1 bg-gray-800 rounded-full overflow-hidden">
+<div class="bg-red-500 h-full" style="width: 15%"></div>
+</div>
+</div>
+</section>
+<!-- END: StatisticCards -->
+<!-- BEGIN: MainChartsRow -->
+<section class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+<!-- Main Line Chart -->
+<div class="lg:col-span-2 card-gradient p-6 rounded-custom" data-purpose="traffic-analysis">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-semibold">流量趋势深度分析</h3>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-xs bg-primary/10 text-primary border border-primary/20 rounded">近7天</button>
+<button class="px-3 py-1 text-xs text-gray-400 border border-border rounded">近30天</button>
+</div>
+</div>
+<!-- Canvas Container -->
+<div class="w-full h-[350px] relative">
+<canvas data-purpose="line-chart-canvas" id="mainTrendChart"></canvas>
+<!-- Overlay Placeholder simulation -->
+<div class="absolute inset-0 flex items-center justify-center opacity-10 pointer-events-none">
+<div class="text-6xl font-bold italic">VISUALIZATION DATA</div>
+</div>
+</div>
+</div>
+<!-- Pie Chart / Distribution -->
+<div class="card-gradient p-6 rounded-custom" data-purpose="user-distribution">
+<h3 class="text-lg font-semibold mb-6">用户终端分布</h3>
+<div class="w-full h-[300px] flex items-center justify-center relative">
+<canvas data-purpose="pie-chart-canvas" id="distributionChart"></canvas>
+</div>
+<div class="mt-4 space-y-3">
+<div class="flex justify-between text-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> 移动端</span>
+<span class="font-mono">58%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-blue-400"></span> PC端</span>
+<span class="font-mono">32%</span>
+</div>
+<div class="flex justify-between text-sm">
+<span class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-gray-500"></span> 其他</span>
+<span class="font-mono">10%</span>
+</div>
+</div>
+</div>
+</section>
+<!-- END: MainChartsRow -->
+<!-- BEGIN: DataTablesSection -->
+<section class="card-gradient rounded-custom overflow-hidden" data-purpose="detailed-data-table">
+<div class="px-6 py-4 border-b border-border flex justify-between items-center">
+<h3 class="text-lg font-semibold">实时访问日志详情</h3>
+<div class="flex items-center gap-4">
+<input class="bg-dark border-border text-xs rounded-custom px-3 py-2 w-64 focus:ring-primary focus:border-primary" placeholder="搜索关键词..." type="text"/>
+<button class="text-sm text-primary">导出CSV</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm">
+<thead class="bg-white/5 text-gray-400 uppercase text-xs font-medium">
+<tr>
+<th class="px-6 py-3">访客ID</th>
+<th class="px-6 py-3">地理位置</th>
+<th class="px-6 py-3">访问路径</th>
+<th class="px-6 py-3">访问时间</th>
+<th class="px-6 py-3">停留(s)</th>
+<th class="px-6 py-3">动作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-border">
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-mono text-primary">#USR-8829</td>
+<td class="px-6 py-4 text-gray-300">中国 上海</td>
+<td class="px-6 py-4 text-gray-500 italic">/products/tech-gadgets-01</td>
+<td class="px-6 py-4">14:20:05</td>
+<td class="px-6 py-4">156</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-green-500/10 text-green-500 rounded text-xs">已支付</span></td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-mono text-primary">#USR-7124</td>
+<td class="px-6 py-4 text-gray-300">北京 海淀</td>
+<td class="px-6 py-4 text-gray-500 italic">/home/solutions</td>
+<td class="px-6 py-4">14:18:32</td>
+<td class="px-6 py-4">42</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-yellow-500/10 text-yellow-500 rounded text-xs">浏览中</span></td>
+</tr>
+<tr class="hover:bg-white/5 transition-colors">
+<td class="px-6 py-4 font-mono text-primary">#USR-1002</td>
+<td class="px-6 py-4 text-gray-300">广东 深圳</td>
+<td class="px-6 py-4 text-gray-500 italic">/pricing/enterprise</td>
+<td class="px-6 py-4">14:15:10</td>
+<td class="px-6 py-4">310</td>
+<td class="px-6 py-4"><span class="px-2 py-1 bg-blue-500/10 text-blue-500 rounded text-xs">咨询</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-border flex justify-between items-center text-xs text-gray-500">
+<span>显示 1 到 3 条，共 48 条数据</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 border border-border rounded hover:bg-white/5 disabled:opacity-30">上一页</button>
+<button class="px-3 py-1 border border-border rounded bg-primary/20 text-primary">1</button>
+<button class="px-3 py-1 border border-border rounded hover:bg-white/5">2</button>
+<button class="px-3 py-1 border border-border rounded hover:bg-white/5">下一页</button>
+</div>
+</div>
+</section>
+<!-- END: DataTablesSection -->
+</main>
+<!-- END: MainContent -->
+<!-- BEGIN: Scripts -->
+<script data-purpose="canvas-rendering">
+    /**
+     * Simulation of Data Rendering on Canvases
+     * In a real project, you would use Chart.js or ECharts here.
+     */
+    
+    // Draw Main Line Chart Placeholder
+    const mainCanvas = document.getElementById('mainTrendChart');
+    if (mainCanvas) {
+      const ctx = mainCanvas.getContext('2d');
+      // Set intrinsic size
+      mainCanvas.width = 800;
+      mainCanvas.height = 350;
+      
+      ctx.strokeStyle = '#d4a373';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(0, 300);
+      ctx.bezierCurveTo(200, 250, 300, 100, 400, 150);
+      ctx.bezierCurveTo(500, 200, 600, 50, 800, 120);
+      ctx.stroke();
+
+      // Add Gradient Fill
+      const gradient = ctx.createLinearGradient(0, 0, 0, 350);
+      gradient.addColorStop(0, 'rgba(212, 163, 115, 0.2)');
+      gradient.addColorStop(1, 'rgba(212, 163, 115, 0)');
+      ctx.lineTo(800, 350);
+      ctx.lineTo(0, 350);
+      ctx.fillStyle = gradient;
+      ctx.fill();
+    }
+
+    // Draw Pie Chart Placeholder
+    const pieCanvas = document.getElementById('distributionChart');
+    if (pieCanvas) {
+      const ctx = pieCanvas.getContext('2d');
+      pieCanvas.width = 300;
+      pieCanvas.height = 300;
+      const centerX = 150;
+      const centerY = 150;
+      const radius = 100;
+
+      // Slice 1
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, 0, Math.PI * 1.1);
+      ctx.fillStyle = '#d4a373';
+      ctx.fill();
+
+      // Slice 2
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, Math.PI * 1.1, Math.PI * 1.7);
+      ctx.fillStyle = '#60a5fa';
+      ctx.fill();
+
+      // Slice 3
+      ctx.beginPath();
+      ctx.moveTo(centerX, centerY);
+      ctx.arc(centerX, centerY, radius, Math.PI * 1.7, Math.PI * 2);
+      ctx.fillStyle = '#6b7280';
+      ctx.fill();
+
+      // Inner Circle for Donut Effect
+      ctx.beginPath();
+      ctx.arc(centerX, centerY, 60, 0, Math.PI * 2);
+      ctx.fillStyle = '#141414';
+      ctx.fill();
+    }
+  </script>
+<!-- END: Scripts -->
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_11.js" defer></script>
+</body></html>

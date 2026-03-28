@@ -1,0 +1,180 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>404 - 页面未找到</title>
+<!-- Tailwind CSS v3 CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<!-- BEGIN: Theme Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            darkBg: '#0a0f12',
+            surface: '#121d21',
+          },
+          borderRadius: {
+            'custom': '8px', // ROUND_EIGHT
+          },
+          fontFamily: {
+            garamond: ['"EB Garamond"', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+<!-- END: Theme Configuration -->
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="layout-and-effects">
+    body {
+      background-color: #0a0f12; /* Dark Mode Background */
+      color: #e2e8f0;
+      margin: 0;
+      overflow: hidden;
+      font-family: 'EB Garamond', serif;
+    }
+
+    /* Subtle glow effect for the primary elements */
+    .glow-effect {
+      text-shadow: 0 0 15px rgba(212, 163, 115, 0.4);
+    }
+
+    /* Floating animation for the 404 text */
+    @keyframes float {
+      0% { transform: translateY(0px); }
+      50% { transform: translateY(-15px); }
+      100% { transform: translateY(0px); }
+    }
+
+    .animate-float {
+      animation: float 4s ease-in-out infinite;
+    }
+
+    /* Backdrop gradient */
+    .bg-gradient-radial {
+      background: radial-gradient(circle at center, #133c3e 0%, #0a0f12 70%);
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="flex items-center justify-center min-h-screen font-garamond bg-gradient-radial">
+<!-- BEGIN: Main Container -->
+<main class="relative z-10 w-full max-w-2xl p-8" data-purpose="error-page-container">
+<!-- BEGIN: Result Component (Ant Design Inspired Layout) -->
+<section class="flex flex-col items-center text-center space-y-8" data-purpose="ant-design-result">
+<!-- Visual Illustration Area -->
+<div class="relative mb-4" data-purpose="visual-graphic">
+<!-- Abstract Glow Ring -->
+<div class="absolute inset-0 scale-150 blur-3xl opacity-20 bg-primary rounded-full"></div>
+<!-- Large 404 Text -->
+<h1 class="text-9xl font-black tracking-widest text-primary animate-float glow-effect opacity-90">
+          404
+        </h1>
+<!-- Decorative Icon/Element -->
+<div class="mt-4 flex justify-center">
+<svg class="w-24 h-24 text-primary opacity-60" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="1"></path>
+</svg>
+</div>
+</div>
+<!-- Text Content Section -->
+<div class="space-y-4" data-purpose="status-message">
+<h2 class="text-3xl font-semibold tracking-tight text-white">
+          抱歉，您访问的页面不存在
+        </h2>
+<p class="text-lg text-slate-400 max-w-md mx-auto leading-relaxed italic">
+          "在这片数字荒原中，我们要找的路径似乎已经消失在代码的尘埃里。"
+        </p>
+</div>
+<!-- Action Buttons -->
+<div class="flex flex-col sm:flex-row gap-4 pt-6" data-purpose="navigation-actions">
+<!-- Primary Action: Ant Design Styled Button -->
+<a class="px-8 py-3 bg-primary hover:bg-opacity-80 text-darkBg font-bold transition-all duration-300 rounded-custom shadow-lg shadow-primary/20 flex items-center justify-center gap-2 group" href="/">
+<svg class="h-5 w-5 group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M10 19l-7-7m0 0l7-7m-7 7h18" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          返回首页
+        </a>
+<!-- Secondary Action -->
+<button class="px-8 py-3 border border-primary/40 hover:border-primary text-primary font-medium transition-all duration-300 rounded-custom flex items-center justify-center" onclick="window.history.back()">
+          上一页
+        </button>
+</div>
+</section>
+<!-- END: Result Component -->
+</main>
+<!-- END: Main Container -->
+<!-- BEGIN: Background Particles (Canvas for futuristic feel) -->
+<canvas class="fixed inset-0 z-0 pointer-events-none opacity-40" id="particleCanvas"></canvas>
+<script data-purpose="background-particles">
+    const canvas = document.getElementById('particleCanvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+
+    function resize() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+
+    class Particle {
+      constructor() {
+        this.init();
+      }
+      init() {
+        this.x = Math.random() * canvas.width;
+        this.y = Math.random() * canvas.height;
+        this.size = Math.random() * 2;
+        this.speedX = (Math.random() - 0.5) * 0.5;
+        this.speedY = (Math.random() - 0.5) * 0.5;
+        this.opacity = Math.random() * 0.5;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
+        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
+      }
+      draw() {
+        ctx.fillStyle = `rgba(212, 163, 115, ${this.opacity})`;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function initParticles() {
+      particles = [];
+      for (let i = 0; i < 80; i++) {
+        particles.push(new Particle());
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach(p => {
+        p.update();
+        p.draw();
+      });
+      requestAnimationFrame(animate);
+    }
+
+    window.addEventListener('resize', () => {
+      resize();
+      initParticles();
+    });
+
+    resize();
+    initParticles();
+    animate();
+  </script>
+<!-- END: Background Particles -->
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/404.js" defer></script>
+</body></html>

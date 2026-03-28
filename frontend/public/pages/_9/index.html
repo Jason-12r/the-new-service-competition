@@ -1,0 +1,266 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>优质内容收藏夹 - 精选内容管理</title>
+<!-- Tailwind CSS with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            darkBg: '#111317',
+            darkCard: '#1e293b',
+          },
+          fontFamily: {
+            serif: ['EB Garamond', 'serif'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'EB Garamond', 'Noto Sans SC', serif;
+      background-color: #111317;
+      color: #f1f5f9;
+    }
+    .masonry-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+  </style>
+<style data-purpose="component-styling">
+    .content-card {
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+    .content-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 25px -5px rgba(212, 163, 115, 0.2);
+      border-color: #d4a373;
+    }
+    .drawer-overlay {
+      background-color: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+    }
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111317;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a373;
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="dark min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header class="sticky top-0 z-40 w-full border-b border-slate-800 bg-darkBg/80 backdrop-blur-md px-6 py-4 flex items-center justify-between">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center text-white font-bold text-xl">优</div>
+<h1 class="text-2xl font-semibold tracking-tight">优质内容收藏夹</h1>
+</div>
+<div class="flex items-center space-x-4">
+<div class="relative">
+<input class="bg-slate-800 border-none rounded-custom px-4 py-2 text-sm w-64 focus:ring-2 focus:ring-primary transition-all" placeholder="搜索收藏..." type="text"/>
+</div>
+<button class="bg-primary hover:bg-opacity-90 text-white px-4 py-2 rounded-custom text-sm font-medium transition-colors">
+        + 新增收藏
+      </button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: ActionToolbar -->
+<section class="px-6 py-4 flex items-center justify-between bg-darkCard/30 mt-2 mx-6 rounded-custom border border-slate-800" data-purpose="batch-actions">
+<div class="flex items-center space-x-6">
+<label class="flex items-center space-x-2 cursor-pointer group">
+<input class="w-4 h-4 rounded text-primary focus:ring-primary bg-slate-700 border-slate-600" type="checkbox"/>
+<span class="text-sm text-slate-400 group-hover:text-slate-200">全选</span>
+</label>
+<div class="h-4 w-px bg-slate-700"></div>
+<div class="flex space-x-2">
+<button class="text-xs px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center">
+<svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          批量删除
+        </button>
+<button class="text-xs px-3 py-1.5 rounded bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center">
+<svg class="w-3.5 h-3.5 mr-1" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+          移动分类
+        </button>
+</div>
+</div>
+<div class="flex items-center space-x-3 text-sm text-slate-400">
+<span>分类：</span>
+<select class="bg-transparent border-none focus:ring-0 cursor-pointer text-primary font-medium p-0">
+<option>全部内容</option>
+<option>设计灵感</option>
+<option>技术文档</option>
+<option>商业研报</option>
+</select>
+</div>
+</section>
+<!-- END: ActionToolbar -->
+<!-- BEGIN: MainContentGrid -->
+<main class="p-6">
+<div class="masonry-grid" id="content-grid">
+<!-- Card Item 1 -->
+<article class="content-card bg-darkCard rounded-custom overflow-hidden group relative" onclick="toggleDrawer(true)">
+<div class="absolute top-3 left-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary bg-white/20 border-white/40 backdrop-blur-sm" type="checkbox"/>
+</div>
+<img alt="Thumbnail" class="w-full h-48 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDYy_76wYqB-KJ5RZ4_ui8AUIN8JVrPtFSK0sJ1rOgGPR-pAwvrJCUh0q1WV16K1K4b7GcER2MRnCJ2rgOZ8kXXC2TD61nOJnKt8Pa-9Qn019O85SulVvZpaYhD8Y-I2Ae9VpQ28jpHfN1MjeXZnpn8kjrR-BI8a04g17VsBc5wYrA84PmC8_rHuPkg8pjYLBZEsXwdBqnAyVwBgcnEieDeOGaV8ZlT7WSyw9RK7PBvEbB1BuNxKAAtDyZNnMFpNBnimZI79pisCMM"/>
+<div class="p-4">
+<div class="flex items-center space-x-2 mb-2">
+<span class="text-[10px] uppercase tracking-wider bg-primary/20 text-primary px-2 py-0.5 rounded-full font-bold">Design</span>
+<span class="text-[10px] text-slate-500">2023-10-24</span>
+</div>
+<h3 class="text-lg font-semibold leading-snug mb-2 group-hover:text-primary transition-colors">现代UI设计的极简美学探讨</h3>
+<p class="text-slate-400 text-sm line-clamp-2">在这篇文章中，我们将深入研究如何通过留白和排版在复杂的界面中创造呼吸感...</p>
+</div>
+</article>
+<!-- Card Item 2 -->
+<article class="content-card bg-darkCard rounded-custom overflow-hidden group relative" onclick="toggleDrawer(true)">
+<div class="absolute top-3 left-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary bg-white/20 border-white/40 backdrop-blur-sm" type="checkbox"/>
+</div>
+<img alt="Thumbnail" class="w-full h-40 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD0WfUftajym0yjcLzbBz4ELauTfOTyOZBW75FJwVPpqNReQtJ_DdpEKdg8EpdPRE4UWY68h18pg30UOyvut5JX3et6qW-rnmxCCVfTzlFalDE1YHAh5QAM4MQDpfCm5Jt8qam1DLO3s5Kw6DKST5tRI9lcmCFoKPpNbr2l2shHGEzeKwOAWsvVmeZ9lsrAkGSklHF2DDeqjMHiBkQ3Al7Livbb9VnD7iN04C96btmB11reWld6PQ37lclouNZixweX8SXJo0jzGHU"/>
+<div class="p-4">
+<div class="flex items-center space-x-2 mb-2">
+<span class="text-[10px] uppercase tracking-wider bg-blue-500/20 text-blue-400 px-2 py-0.5 rounded-full font-bold">Tech</span>
+<span class="text-[10px] text-slate-500">2023-10-22</span>
+</div>
+<h3 class="text-lg font-semibold leading-snug mb-2 group-hover:text-primary transition-colors">Web 3.0 开发入门：从智能合约到前端集成</h3>
+<p class="text-slate-400 text-sm line-clamp-2">全面的Web3路线图，涵盖Solidity、Ethers.js以及如何构建去中心化应用的基础逻辑。</p>
+</div>
+</article>
+<!-- Card Item 3 -->
+<article class="content-card bg-darkCard rounded-custom overflow-hidden group relative" onclick="toggleDrawer(true)">
+<div class="absolute top-3 left-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary bg-white/20 border-white/40 backdrop-blur-sm" type="checkbox"/>
+</div>
+<img alt="Thumbnail" class="w-full h-56 object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBU1dkkINYkEY__rjwolACYsfzl62TYDLi6kDo35xueUI6RaEGUv8sVL8e4maeRTT-WBa3u5dh_pfPfRU1GL9qLpZyww2alSxXJsxDJtRDENPi1vSnPuBcoAfrdN-5k6vpHrI4qSbs25Wunyh3igcEcq9XRBeuC0YzX3GWmFhSXmzGpo_CsODCoNMA2_5pno0qVtxfIdx1dUtM3z7dwUEdm3PoChB1qB2mbzg6YFsEDfVh6nACIeK6crjXYHxAIHpKDSmLY5vB8HEM"/>
+<div class="p-4">
+<div class="flex items-center space-x-2 mb-2">
+<span class="text-[10px] uppercase tracking-wider bg-purple-500/20 text-purple-400 px-2 py-0.5 rounded-full font-bold">Business</span>
+<span class="text-[10px] text-slate-500">2023-10-20</span>
+</div>
+<h3 class="text-lg font-semibold leading-snug mb-2 group-hover:text-primary transition-colors">2024全球营销趋势洞察报告</h3>
+<p class="text-slate-400 text-sm line-clamp-2">分析后疫情时代消费者心理变化，以及AI工具如何重塑创意工作流流程。</p>
+</div>
+</article>
+<!-- Card Item 4 -->
+<article class="content-card bg-darkCard rounded-custom overflow-hidden group relative" onclick="toggleDrawer(true)">
+<div class="absolute top-3 left-3 z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+<input class="w-5 h-5 rounded text-primary focus:ring-primary bg-white/20 border-white/40 backdrop-blur-sm" type="checkbox"/>
+</div>
+<div class="p-6 flex flex-col justify-center h-full min-h-[200px] border-l-4 border-primary">
+<div class="flex items-center space-x-2 mb-3">
+<span class="text-[10px] uppercase tracking-wider bg-yellow-500/20 text-yellow-400 px-2 py-0.5 rounded-full font-bold">Note</span>
+</div>
+<h3 class="text-xl font-serif italic mb-4">“好的设计是尽可能少的设计。”</h3>
+<p class="text-slate-500 text-sm">— 迪特·拉姆斯 (Dieter Rams)</p>
+</div>
+</article>
+</div>
+</main>
+<!-- END: MainContentGrid -->
+<!-- BEGIN: DetailPreviewDrawer -->
+<aside class="fixed inset-0 z-50 invisible transition-all duration-300" id="preview-drawer">
+<div class="absolute inset-0 drawer-overlay" onclick="toggleDrawer(false)"></div>
+<div class="absolute right-0 top-0 h-full w-full max-w-2xl bg-darkCard shadow-2xl translate-x-full transition-transform duration-300 ease-in-out flex flex-col" id="drawer-content">
+<!-- Drawer Header -->
+<div class="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+<h2 class="text-xl font-semibold">内容预览</h2>
+<button class="p-2 hover:bg-slate-700 rounded-full transition-colors" onclick="toggleDrawer(false)">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</button>
+</div>
+<!-- Drawer Body -->
+<div class="flex-1 overflow-y-auto p-8">
+<div class="mb-6">
+<img alt="Hero" class="w-full rounded-custom object-cover mb-8" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0FuK-nkL4z9cB6QsEfqpLI-1sG3Kn6MK5qdLMCt84ILq2UUFmcQI2GMmdysspDedFbBpH4DzxgffJpQMV1E3QaCmCE0CdymiUhubgtM2VRRmaCjm2dXQH5IZ5oExETXAl8spu0fgVNBdwEdebIv5CUNoAcBsURlNITfskL6wbqnBVLVbD0K-sugUQcP9F-z743ex3pFLy4xVCQXwK2oxGduCY7LdnI5E0PYqd7kGQ8-k7ZGpDSePO0fETPC4XjeFncUq4Ojr2iR0"/>
+<h1 class="text-3xl font-bold font-serif mb-4">现代UI设计的极简美学探讨</h1>
+<div class="flex items-center space-x-4 text-sm text-slate-400 mb-8 pb-8 border-b border-slate-800">
+<span>作者: Jane Doe</span>
+<span>•</span>
+<span>发布日期: 2023年10月24日</span>
+<span>•</span>
+<span class="text-primary">#设计 #极简主义</span>
+</div>
+<div class="prose prose-invert max-w-none text-slate-300 space-y-4">
+<p>极简主义不仅是一种视觉风格，更是一种功能性原则。在当下的数字界面中，过剩的信息往往让用户感到疲惫。通过减少非必要的视觉元素，我们能够引导用户的注意力集中在核心功能上。</p>
+<h4 class="text-lg font-semibold text-white">1. 负空间的力量</h4>
+<p>负空间并不是“空白”，它是一种设计元素，用来定义信息的边界。合理的间距能显著提高阅读体验和操作准确度。</p>
+<blockquote class="border-l-4 border-primary pl-4 italic text-slate-400">
+              “删除直到你不能再删除为止。”
+            </blockquote>
+<p>下一步，我们将探讨如何通过色彩心理学在极简框架下传达情绪...</p>
+</div>
+</div>
+</div>
+<!-- Drawer Footer -->
+<div class="p-6 bg-slate-900 border-t border-slate-800 flex items-center justify-between">
+<div class="flex space-x-2">
+<button class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-custom text-sm flex items-center">
+<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            分享
+          </button>
+<button class="px-4 py-2 bg-slate-800 hover:bg-slate-700 rounded-custom text-sm flex items-center">
+<svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            编辑
+          </button>
+</div>
+<a class="px-6 py-2 bg-primary hover:bg-opacity-90 rounded-custom text-sm font-bold" href="#">阅读原文</a>
+</div>
+</div>
+</aside>
+<!-- END: DetailPreviewDrawer -->
+<script data-purpose="ui-interactivity">
+    /**
+     * Handles opening and closing of the preview drawer
+     * @param {boolean} open - Whether to open or close the drawer
+     */
+    function toggleDrawer(open) {
+      const drawer = document.getElementById('preview-drawer');
+      const content = document.getElementById('drawer-content');
+      
+      if (open) {
+        drawer.classList.remove('invisible');
+        setTimeout(() => {
+          content.classList.remove('translate-x-full');
+        }, 10);
+      } else {
+        content.classList.add('translate-x-full');
+        setTimeout(() => {
+          drawer.classList.add('invisible');
+        }, 300);
+      }
+    }
+  </script>
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_9.js" defer></script>
+</body></html>

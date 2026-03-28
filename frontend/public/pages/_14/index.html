@@ -1,0 +1,303 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>行为埋点监控 - Behavioral Analytics Dashboard</title>
+<!-- BEGIN: External Resources -->
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- END: External Resources -->
+<!-- BEGIN: Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#d4a373',
+              dark: '#078d92',
+              light: '#0ccdd5',
+            },
+            background: '#111317',
+            surface: '#1e293b',
+          },
+          fontFamily: {
+            serif: ['EB Garamond', 'serif'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<!-- END: Tailwind Configuration -->
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="global-typography">
+    body {
+      background-color: #111317;
+      color: #e2e8f0;
+      font-family: 'EB Garamond', serif;
+    }
+    /* Custom scrollbar for dark theme */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #d4a373;
+      border-radius: 4px;
+    }
+  </style>
+<style data-purpose="component-styling">
+    .card-gradient {
+      background: linear-gradient(145deg, #1e293b 0%, #111317 100%);
+      border: 1px solid rgba(212, 163, 115, 0.2);
+    }
+    .funnel-step {
+      clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%, 10% 50%);
+    }
+    .funnel-step:first-child {
+      clip-path: polygon(0% 0%, 90% 0%, 100% 50%, 90% 100%, 0% 100%);
+    }
+  </style>
+<!-- END: Custom Styles -->
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-6">
+<!-- BEGIN: MainHeader -->
+<header class="mb-8 flex justify-between items-center border-b border-slate-700 pb-6" data-purpose="dashboard-header">
+<div>
+<h1 class="text-3xl font-bold text-primary tracking-tight">行为埋点监控 <span class="text-sm font-normal text-slate-400 ml-2">Behavioral Analytics</span></h1>
+<p class="text-slate-400 mt-1">实时追踪用户交互路径与转化数据</p>
+</div>
+<div class="flex gap-4">
+<div class="px-4 py-2 bg-surface rounded-custom border border-slate-700">
+<span class="text-slate-400 text-sm">实时在线:</span>
+<span class="text-primary font-bold ml-2">1,284</span>
+</div>
+<button class="bg-primary hover:bg-primary-dark text-white px-6 py-2 rounded-custom transition-all shadow-lg shadow-primary/20">
+        导出数据报告
+      </button>
+</div>
+</header>
+<!-- END: MainHeader -->
+<main class="grid grid-cols-12 gap-6">
+<!-- BEGIN: TopMetrics -->
+<section class="col-span-12 grid grid-cols-4 gap-4" data-purpose="kpi-cards">
+<div class="card-gradient p-5 rounded-custom">
+<p class="text-slate-400 text-sm">总事件数 (24h)</p>
+<p class="text-2xl font-bold mt-1 text-white">856,231</p>
+<div class="mt-2 text-xs text-green-400">↑ 12.5% 较昨日</div>
+</div>
+<div class="card-gradient p-5 rounded-custom">
+<p class="text-slate-400 text-sm">活跃用户 (UV)</p>
+<p class="text-2xl font-bold mt-1 text-white">42,902</p>
+<div class="mt-2 text-xs text-green-400">↑ 5.2% 较昨日</div>
+</div>
+<div class="card-gradient p-5 rounded-custom">
+<p class="text-slate-400 text-sm">异常上报率</p>
+<p class="text-2xl font-bold mt-1 text-white">0.04%</p>
+<div class="mt-2 text-xs text-red-400">↓ 0.01% 较昨日</div>
+</div>
+<div class="card-gradient p-5 rounded-custom">
+<p class="text-slate-400 text-sm">核心转化率</p>
+<p class="text-2xl font-bold mt-1 text-white">3.82%</p>
+<div class="mt-2 text-xs text-primary">稳健运行中</div>
+</div>
+</section>
+<!-- END: TopMetrics -->
+<!-- BEGIN: FunnelVisualization -->
+<section class="col-span-12 lg:col-span-8 card-gradient p-6 rounded-custom" data-purpose="funnel-analysis">
+<div class="flex justify-between items-center mb-6">
+<h3 class="text-lg font-semibold border-l-4 border-primary pl-3">注册转化漏斗</h3>
+<select class="bg-slate-800 border-none text-sm rounded-custom text-slate-300">
+<option>最近 7 天</option>
+<option>最近 30 天</option>
+</select>
+</div>
+<div class="flex items-center justify-between gap-2 h-40">
+<!-- Step 1 -->
+<div class="flex-1 h-full flex flex-col justify-center items-center relative">
+<div class="bg-primary/20 w-full h-24 funnel-step flex items-center justify-center border-y border-primary/30">
+<span class="font-bold text-primary">100%</span>
+</div>
+<p class="mt-3 text-sm text-slate-300">进入首页</p>
+<p class="text-xs text-slate-500">12,400 UV</p>
+</div>
+<!-- Step 2 -->
+<div class="flex-1 h-full flex flex-col justify-center items-center relative">
+<div class="bg-primary/40 w-full h-20 funnel-step flex items-center justify-center border-y border-primary/30">
+<span class="font-bold text-white">65.2%</span>
+</div>
+<p class="mt-3 text-sm text-slate-300">点击注册</p>
+<p class="text-xs text-slate-500">8,084 UV</p>
+</div>
+<!-- Step 3 -->
+<div class="flex-1 h-full flex flex-col justify-center items-center relative">
+<div class="bg-primary/60 w-full h-16 funnel-step flex items-center justify-center border-y border-primary/30">
+<span class="font-bold text-white">32.1%</span>
+</div>
+<p class="mt-3 text-sm text-slate-300">填写表单</p>
+<p class="text-xs text-slate-500">3,980 UV</p>
+</div>
+<!-- Step 4 -->
+<div class="flex-1 h-full flex flex-col justify-center items-center relative">
+<div class="bg-primary/80 w-full h-12 funnel-step flex items-center justify-center border-y border-primary/30">
+<span class="font-bold text-white">12.5%</span>
+</div>
+<p class="mt-3 text-sm text-slate-300">验证激活</p>
+<p class="text-xs text-slate-500">1,550 UV</p>
+</div>
+</div>
+</section>
+<!-- END: FunnelVisualization -->
+<!-- BEGIN: UserPathDiagram -->
+<aside class="col-span-12 lg:col-span-4 card-gradient p-6 rounded-custom" data-purpose="path-timeline">
+<h3 class="text-lg font-semibold border-l-4 border-primary pl-3 mb-6">实时用户路径</h3>
+<div class="space-y-6">
+<!-- Timeline Item 1 -->
+<div class="flex gap-4 relative">
+<div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-slate-700"></div>
+<div class="z-10 w-6 h-6 rounded-full bg-primary flex items-center justify-center text-[10px] text-white font-bold">1</div>
+<div class="flex-1">
+<p class="text-sm font-medium">访问: /home/dashboard</p>
+<p class="text-xs text-slate-500 mt-1">用户 ID: 88291 · 12:05:01</p>
+</div>
+</div>
+<!-- Timeline Item 2 -->
+<div class="flex gap-4 relative">
+<div class="absolute left-[11px] top-6 bottom-0 w-[2px] bg-slate-700"></div>
+<div class="z-10 w-6 h-6 rounded-full bg-slate-600 flex items-center justify-center text-[10px] text-white font-bold">2</div>
+<div class="flex-1">
+<p class="text-sm font-medium">点击事件: "btn_upgrade_pro"</p>
+<p class="text-xs text-slate-500 mt-1">停留时长: 45s · 12:05:46</p>
+</div>
+</div>
+<!-- Timeline Item 3 -->
+<div class="flex gap-4 relative">
+<div class="z-10 w-6 h-6 rounded-full bg-slate-600 flex items-center justify-center text-[10px] text-white font-bold">3</div>
+<div class="flex-1">
+<p class="text-sm font-medium">流失页面: /pricing/checkout</p>
+<p class="text-xs text-red-400 mt-1">原因: 支付网关超时 · 12:06:12</p>
+</div>
+</div>
+</div>
+</aside>
+<!-- END: UserPathDiagram -->
+<!-- BEGIN: EventLogTable -->
+<section class="col-span-12 card-gradient rounded-custom overflow-hidden" data-purpose="event-log-container">
+<div class="p-6 flex justify-between items-center border-b border-slate-700">
+<h3 class="text-lg font-semibold border-l-4 border-primary pl-3">详细行为日志 (Real-time Logs)</h3>
+<div class="flex gap-2">
+<input class="bg-slate-800 border-slate-700 rounded-custom text-sm focus:ring-primary focus:border-primary" placeholder="搜索用户ID/事件名..." type="text"/>
+<button class="bg-slate-700 hover:bg-slate-600 px-4 py-2 rounded-custom text-sm">过滤</button>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm" id="event-table">
+<thead class="bg-slate-800/50 text-slate-400 uppercase text-xs">
+<tr>
+<th class="px-6 py-4 font-medium">时间戳</th>
+<th class="px-6 py-4 font-medium">事件 ID</th>
+<th class="px-6 py-4 font-medium">事件名称</th>
+<th class="px-6 py-4 font-medium">用户 ID</th>
+<th class="px-6 py-4 font-medium">平台/OS</th>
+<th class="px-6 py-4 font-medium">状态</th>
+<th class="px-6 py-4 font-medium">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-slate-700">
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-slate-400">2023-10-27 14:20:11</td>
+<td class="px-6 py-4 font-mono text-primary">EV-99021</td>
+<td class="px-6 py-4">page_view_index</td>
+<td class="px-6 py-4 text-slate-300">USR_AF82</td>
+<td class="px-6 py-4">iOS 17.1</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-green-500/10 text-green-500 rounded text-xs border border-green-500/20">SUCCESS</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline">详情</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-slate-400">2023-10-27 14:19:45</td>
+<td class="px-6 py-4 font-mono text-primary">EV-99020</td>
+<td class="px-6 py-4">click_button_search</td>
+<td class="px-6 py-4 text-slate-300">USR_KL11</td>
+<td class="px-6 py-4">Android 14</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-green-500/10 text-green-500 rounded text-xs border border-green-500/20">SUCCESS</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline">详情</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-slate-400">2023-10-27 14:18:02</td>
+<td class="px-6 py-4 font-mono text-primary">EV-99019</td>
+<td class="px-6 py-4">api_error_timeout</td>
+<td class="px-6 py-4 text-slate-300">USR_PQ34</td>
+<td class="px-6 py-4">Chrome 118</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-red-500/10 text-red-500 rounded text-xs border border-red-500/20">FAILED</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline">排错</button>
+</td>
+</tr>
+<tr class="hover:bg-primary/5 transition-colors">
+<td class="px-6 py-4 whitespace-nowrap text-slate-400">2023-10-27 14:15:22</td>
+<td class="px-6 py-4 font-mono text-primary">EV-99018</td>
+<td class="px-6 py-4">submit_form_register</td>
+<td class="px-6 py-4 text-slate-300">USR_WX77</td>
+<td class="px-6 py-4">macOS 14.0</td>
+<td class="px-6 py-4">
+<span class="px-2 py-1 bg-blue-500/10 text-blue-500 rounded text-xs border border-blue-500/20">PENDING</span>
+</td>
+<td class="px-6 py-4">
+<button class="text-primary hover:underline">详情</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="p-4 bg-slate-800/30 flex justify-between items-center text-xs text-slate-500">
+<span>显示第 1 到 4 条，共 1,240 条记录</span>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-slate-700 rounded-custom hover:bg-slate-600">上一页</button>
+<button class="px-3 py-1 bg-primary text-white rounded-custom">1</button>
+<button class="px-3 py-1 bg-slate-700 rounded-custom hover:bg-slate-600">2</button>
+<button class="px-3 py-1 bg-slate-700 rounded-custom hover:bg-slate-600">下一页</button>
+</div>
+</div>
+</section>
+<!-- END: EventLogTable -->
+</main>
+<!-- BEGIN: Footer -->
+<footer class="mt-12 pt-6 border-t border-slate-700 text-center text-slate-500 text-sm" data-purpose="footer-info">
+<p>© 2023 行为埋点监控系统 - 开发者管理后台 | 当前版本 v2.4.0-stable</p>
+</footer>
+<!-- END: Footer -->
+<!-- BEGIN: Animation Scripts -->
+<script data-purpose="log-simulator">
+    // Simple logic to simulate real-time updates visually
+    setInterval(() => {
+      const liveDot = document.querySelector('.bg-green-400');
+      if (liveDot) {
+        liveDot.classList.toggle('opacity-50');
+      }
+    }, 1000);
+  </script>
+<!-- END: Animation Scripts -->
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_14.js" defer></script>
+</body></html>

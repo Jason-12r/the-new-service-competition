@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Prompt 模板实验室 - Prompt Template Lab</title>
+<!-- BEGIN: External Scripts -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<!-- END: External Scripts -->
+<!-- BEGIN: Tailwind Configuration -->
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#09b3ba',
+            dark: '#0f172a',
+            editor: '#1e293b',
+          },
+          borderRadius: {
+            'custom': '8px',
+          },
+          fontFamily: {
+            serif: ['"EB Garamond"', 'serif'],
+          },
+        }
+      }
+    }
+  </script>
+<!-- END: Tailwind Configuration -->
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="global-styles">
+    body {
+      background-color: #020617; /* Darkest theme base */
+      color: #f8fafc;
+      font-family: 'EB Garamond', serif;
+    }
+    .custom-scrollbar::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+      background: #09b3ba;
+      border-radius: 4px;
+    }
+    .code-font {
+      font-family: 'Fira Code', 'Cascadia Code', monospace;
+    }
+  </style>
+<style data-purpose="component-overrides">
+    /* Simulating Ant Design Typography and List aesthetics */
+    .ant-list-item {
+      border-bottom: 1px solid #1e293b;
+      transition: all 0.3s ease;
+    }
+    .ant-list-item:hover {
+      background-color: rgba(9, 179, 186, 0.05);
+    }
+    .diff-added {
+      background-color: rgba(16, 185, 129, 0.2);
+      border-left: 3px solid #10b981;
+    }
+    .diff-removed {
+      background-color: rgba(239, 68, 68, 0.2);
+      border-left: 3px solid #ef4444;
+    }
+  </style>
+<!-- END: Custom Styles -->
+</head>
+<body class="min-h-screen">
+<!-- BEGIN: Navigation -->
+<nav class="border-b border-slate-800 bg-dark/50 backdrop-blur-md sticky top-0 z-50">
+<div class="max-auto px-6 py-4 flex justify-between items-center">
+<div class="flex items-center space-x-3">
+<div class="w-8 h-8 bg-primary rounded-custom flex items-center justify-center">
+<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<span class="text-xl font-bold tracking-tight text-white">Prompt 模板实验室</span>
+</div>
+<div class="flex items-center space-x-6">
+<button class="text-slate-400 hover:text-primary transition-colors">文档</button>
+<button class="bg-primary hover:bg-opacity-90 text-white px-4 py-1.5 rounded-custom text-sm font-medium">新建模板</button>
+</div>
+</div>
+</nav>
+<!-- END: Navigation -->
+<!-- BEGIN: Main Layout -->
+<main class="max-w-[1400px] mx-auto p-6 grid grid-cols-12 gap-6 h-[calc(100vh-80px)]">
+<!-- BEGIN: Template Sidebar (Ant Design List style) -->
+<aside class="col-span-3 border border-slate-800 bg-slate-900/40 rounded-custom flex flex-col overflow-hidden">
+<div class="p-4 border-b border-slate-800 bg-slate-900/60">
+<h3 class="text-slate-300 font-semibold mb-3">模板目录</h3>
+<input class="w-full bg-slate-800 border-slate-700 text-sm rounded-custom focus:ring-primary focus:border-primary text-slate-200" placeholder="搜索模板..." type="text"/>
+</div>
+<div class="flex-grow overflow-y-auto custom-scrollbar">
+<!-- List Item 1 -->
+<div class="ant-list-item p-4 cursor-pointer border-l-4 border-primary bg-primary/10">
+<div class="flex justify-between items-start mb-1">
+<span class="font-medium text-primary">产品经理助理</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-primary/20 text-primary border border-primary/30 uppercase">v2.4.0</span>
+</div>
+<p class="text-xs text-slate-400 line-clamp-1">用于生成 PRD 和用户故事的结构化提示词</p>
+<div class="mt-2 text-[10px] text-slate-500">更新于: 2023-10-24</div>
+</div>
+<!-- List Item 2 -->
+<div class="ant-list-item p-4 cursor-pointer border-l-4 border-transparent">
+<div class="flex justify-between items-start mb-1">
+<span class="font-medium text-slate-200">代码重构专家</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400 border border-slate-700 uppercase">v1.1.2</span>
+</div>
+<p class="text-xs text-slate-400 line-clamp-1">分析代码异味并提供重构建议</p>
+<div class="mt-2 text-[10px] text-slate-500">更新于: 2023-10-20</div>
+</div>
+<!-- List Item 3 -->
+<div class="ant-list-item p-4 cursor-pointer border-l-4 border-transparent">
+<div class="flex justify-between items-start mb-1">
+<span class="font-medium text-slate-200">中英文翻译官</span>
+<span class="px-2 py-0.5 rounded text-[10px] bg-slate-800 text-slate-400 border border-slate-700 uppercase">v3.0.1</span>
+</div>
+<p class="text-xs text-slate-400 line-clamp-1">信雅达风格的文学翻译模板</p>
+<div class="mt-2 text-[10px] text-slate-500">更新于: 2023-09-15</div>
+</div>
+</div>
+</aside>
+<!-- END: Template Sidebar -->
+<!-- BEGIN: Editor & A/B Test Section -->
+<section class="col-span-9 flex flex-col space-y-6 overflow-hidden">
+<!-- BEGIN: Code Editor Style Textarea -->
+<div class="flex-1 flex flex-col bg-slate-900 border border-slate-800 rounded-custom overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-slate-800/50 border-b border-slate-700">
+<div class="flex items-center space-x-4">
+<span class="text-sm font-medium text-slate-300">Prompt 编辑器</span>
+<div class="flex items-center space-x-1">
+<span class="w-2 h-2 rounded-full bg-yellow-500"></span>
+<span class="text-[10px] text-slate-400">未保存更改</span>
+</div>
+</div>
+<div class="flex items-center space-x-2">
+<button class="text-xs px-3 py-1 bg-slate-700 text-slate-300 rounded hover:bg-slate-600 transition-colors">版本记录</button>
+<button class="text-xs px-3 py-1 bg-primary text-white rounded hover:bg-opacity-90 transition-colors font-semibold">保存新版本</button>
+</div>
+</div>
+<textarea class="flex-1 w-full bg-editor text-slate-300 p-6 code-font text-sm leading-relaxed resize-none focus:ring-0 border-none focus:outline-none custom-scrollbar" placeholder="在此输入您的 Prompt 模板..."># Role: 产品经理助理
+# Context: 你是一位拥有 10 年经验的资深产品经理，擅长敏捷开发。
+
+## Task:
+请根据以下输入信息，生成一份标准的用户故事 (User Story) 和验收标准 (AC)。
+
+## Input:
+- 功能名称: {{feature_name}}
+- 核心价值: {{value_proposition}}
+
+## Output Format:
+- 作为 [用户角色], 我希望 [功能描述], 以便 [实现价值]。
+- 验收标准:
+  1. [ ] ...
+  2. [ ] ...</textarea>
+</div>
+<!-- END: Code Editor Style Textarea -->
+<!-- BEGIN: A/B Test Comparison (Diff View) -->
+<div class="h-1/3 bg-slate-900 border border-slate-800 rounded-custom flex flex-col overflow-hidden">
+<div class="flex items-center justify-between px-4 py-2 bg-slate-800/50 border-b border-slate-700">
+<div class="flex items-center space-x-2">
+<svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+<span class="text-sm font-medium text-slate-300">A/B 测试对比 (Diff View)</span>
+</div>
+<div class="flex items-center space-x-4 text-[11px]">
+<span class="text-slate-400">对比版本: <span class="text-primary font-mono">v2.3.0</span> (当前) vs <span class="text-slate-200 font-mono">v2.4.0-draft</span></span>
+</div>
+</div>
+<div class="flex-grow flex overflow-hidden">
+<!-- Diff Content -->
+<div class="flex-1 overflow-y-auto custom-scrollbar p-4 text-xs font-mono leading-6">
+<div class="text-slate-500">...</div>
+<div class="flex">
+<span class="w-8 text-slate-600 select-none">12</span>
+<span class="flex-1 px-2"># Context: 你是一位资深产品经理。</span>
+</div>
+<div class="flex diff-removed">
+<span class="w-8 text-slate-600 select-none">- 13</span>
+<span class="flex-1 px-2">## Task: 撰写 PRD。</span>
+</div>
+<div class="flex diff-added">
+<span class="w-8 text-slate-600 select-none">+ 13</span>
+<span class="flex-1 px-2">## Task: 请根据以下输入信息，生成一份标准的用户故事 (User Story)。</span>
+</div>
+<div class="flex">
+<span class="w-8 text-slate-600 select-none">14</span>
+<span class="flex-1 px-2">## Input:</span>
+</div>
+<div class="text-slate-500">...</div>
+</div>
+<!-- Test Controls -->
+<div class="w-64 border-l border-slate-800 bg-slate-900/80 p-4 space-y-4">
+<div>
+<label class="block text-[10px] uppercase tracking-wider text-slate-500 mb-2">测试模型</label>
+<select class="w-full bg-slate-800 border-slate-700 text-xs rounded-custom text-slate-300 p-1">
+<option>GPT-4o</option>
+<option>Claude 3.5 Sonnet</option>
+<option>DeepSeek V3</option>
+</select>
+</div>
+<button class="w-full py-2 bg-primary/20 hover:bg-primary/30 text-primary text-xs font-bold rounded-custom transition-all border border-primary/40">
+              运行并发对比测试
+            </button>
+<div class="pt-4 border-t border-slate-800">
+<div class="flex justify-between text-[10px] text-slate-500 mb-1">
+<span>平均 Token 消耗</span>
+<span class="text-slate-300">~1.2k</span>
+</div>
+<div class="flex justify-between text-[10px] text-slate-500">
+<span>预计耗时</span>
+<span class="text-slate-300">4.5s</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- END: A/B Test Comparison -->
+</section>
+<!-- END: Editor & A/B Test Section -->
+</main>
+<!-- END: Main Layout -->
+<!-- BEGIN: Footer/Status Bar -->
+<footer class="fixed bottom-0 w-full h-8 bg-slate-900 border-t border-slate-800 flex items-center px-4 justify-between text-[10px] text-slate-500 uppercase tracking-widest z-50">
+<div class="flex items-center space-x-4">
+<span class="flex items-center"><span class="w-1.5 h-1.5 bg-green-500 rounded-full mr-2"></span> System Ready</span>
+<span>Line 13, Col 45</span>
+</div>
+<div class="flex items-center space-x-4">
+<span>UTF-8</span>
+<span>Prompt Template Lab v1.0.0-beta</span>
+</div>
+</footer>
+<!-- END: Footer/Status Bar -->
+</body></html><!-- MISSING_IMAGES:
+- No external images were used as per the requirement to prioritize Tailwind and custom components.
+-->

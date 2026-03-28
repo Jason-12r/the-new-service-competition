@@ -1,0 +1,381 @@
+﻿
+<!DOCTYPE html>
+<html class="dark" lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta content="width=device-width, initial-scale=1.0" name="viewport">
+  <title>AI内容工厂 - 首页仪表盘</title>
+  <link href="/shared/tailwind.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+  <style>
+    .animate-on-scroll {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1), transform 0.7s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .animate-on-scroll.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #111317;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #2a2e36;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a373;
+    }
+    .card-hover-effect {
+      transition: all 0.35s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+    }
+    .card-hover-effect:hover {
+      transform: translateY(-4px);
+      border-color: rgba(212, 163, 115, 0.4);
+      box-shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.5);
+    }
+    .nav-item {
+      transition: all 0.2s ease;
+    }
+    .nav-item:hover {
+      background: rgba(212, 163, 115, 0.1);
+      color: #d4a373;
+      transform: translateX(4px);
+    }
+    .search-input:focus {
+      box-shadow: 0 0 0 2px rgba(212, 163, 115, 0.2), 0 0 0 4px rgba(212, 163, 115, 0.05);
+    }
+    .table-row-hover {
+      transition: all 0.2s ease;
+    }
+    .table-row-hover:hover {
+      background: rgba(212, 163, 115, 0.05);
+    }
+    body {
+      font-family: "Inter", system-ui, sans-serif;
+    }
+  </style>
+</head>
+<body class="bg-background-dark bg-gradient-radial text-slate-100 min-h-screen flex">
+
+<!-- Side Navigation Bar -->
+<aside class="w-64 border-r border-neutral-light dark:bg-background-dark hidden lg:flex flex-col sticky top-0 h-screen">
+  <div class="p-6 flex items-center gap-3 border-b border-neutral-light/30">
+    <div class="bg-primary/10 rounded-xl p-2.5 flex items-center justify-center">
+      <span class="material-symbols-outlined text-primary text-2xl">auto_awesome</span>
+    </div>
+    <div>
+      <h1 class="text-xl font-display font-semibold tracking-tight text-text-primary">AI内容工厂</h1>
+      <p class="text-xs text-text-muted mt-0.5">内容生产集成中心</p>
+    </div>
+  </div>
+  <nav class="flex-1 px-4 space-y-8 mt-6 overflow-y-auto custom-scrollbar">
+    <div>
+      <p class="px-3 text-[11px] uppercase tracking-wider text-text-muted font-semibold mb-3">核心业务</p>
+      <div class="space-y-1">
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">dashboard</span>
+          <span class="text-sm font-medium">控制面板</span>
+        </a>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">assignment</span>
+          <span class="text-sm font-medium">任务管理</span>
+        </a>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">database</span>
+          <span class="text-sm font-medium">数字资产</span>
+        </a>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">analytics</span>
+          <span class="text-sm font-medium">分发分析</span>
+        </a>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">group</span>
+          <span class="text-sm font-medium">团队协作</span>
+        </a>
+      </div>
+    </div>
+    <div>
+      <p class="px-3 text-[11px] uppercase tracking-wider text-text-muted font-semibold mb-3">资源中心</p>
+      <div class="space-y-1">
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">person_search</span>
+          <span class="text-sm font-medium">客户分析</span>
+        </a>
+        <a class="nav-item flex items-center gap-3 px-3 py-2.5 rounded-xl text-text-secondary transition-all duration-200" href="#">
+          <span class="material-symbols-outlined text-xl">cloud_upload</span>
+          <span class="text-sm font-medium">素材中心</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+  <div class="p-5 border-t border-border-subtle">
+    <div class="bg-neutral-light/30 rounded-xl p-4">
+      <div class="flex items-center justify-between mb-2">
+        <p class="text-xs text-text-muted font-medium">存储空间</p>
+        <p class="text-xs text-primary font-medium">75%</p>
+      </div>
+      <div class="w-full bg-border-subtle h-1.5 rounded-full overflow-hidden">
+        <div class="bg-primary h-full w-3/4 rounded-full"></div>
+      </div>
+      <p class="text-[10px] text-text-muted mt-3">已用 3.7GB / 5GB</p>
+    </div>
+  </div>
+</aside>
+
+<!-- Main Content Area -->
+<main class="flex-1 flex flex-col min-w-0 bg-gradient-radial">
+  <!-- Top Navigation -->
+  <header class="h-16 border-b border-neutral-light flex items-center justify-between px-8 sticky top-0 bg-background-dark/80 backdrop-blur-md z-10">
+    <div class="flex-1 max-w-md">
+      <div class="relative group">
+        <span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-text-muted group-focus-within:text-primary transition-colors text-xl">search</span>
+        <input class="search-input w-full bg-neutral-light/50 border border-border-subtle rounded-xl pl-11 pr-4 py-2.5 text-sm focus:outline-none focus:border-primary/50 transition-all duration-200 placeholder:text-text-muted" placeholder="搜索任务、素材或分析报告..." type="text">
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <button class="p-2.5 text-text-muted hover:text-primary hover:bg-neutral-light rounded-xl transition-all relative">
+        <span class="material-symbols-outlined text-2xl">notifications</span>
+        <span class="absolute top-2 right-2 w-2 h-2 bg-primary rounded-full ring-2 ring-background-dark"></span>
+      </button>
+      <button class="p-2.5 text-text-muted hover:text-primary hover:bg-neutral-light rounded-xl transition-all">
+        <span class="material-symbols-outlined text-2xl">settings</span>
+      </button>
+      <div class="h-6 w-px bg-border-subtle mx-1"></div>
+      <div class="flex items-center gap-3 cursor-pointer group">
+        <div class="text-right hidden sm:block">
+          <p class="text-sm font-semibold text-text-primary">张经理</p>
+          <p class="text-[11px] text-text-muted">首席内容官</p>
+        </div>
+        <div class="w-10 h-10 rounded-full bg-gradient-to-br from-primary/30 to-primary/10 border border-primary/30 flex items-center justify-center group-hover:border-primary/60 transition-all">
+          <span class="material-symbols-outlined text-primary text-2xl">person</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Dashboard Content -->
+  <div class="p-8 space-y-8 overflow-y-auto">
+    <!-- Welcome Section -->
+    <div class="animate-on-scroll visible">
+      <h2 class="text-3xl font-display font-semibold text-text-primary tracking-tight">欢迎回来，张经理</h2>
+      <p class="text-text-muted mt-1 text-base">您的AI内容生产中心 · 今日已有 1,284 条内容生成</p>
+    </div>
+
+    <!-- Metrics Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="animate-on-scroll bg-neutral-light/20 border border-neutral-light rounded-2xl p-6 card-hover-effect">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2.5 bg-primary/10 rounded-xl">
+            <span class="material-symbols-outlined text-primary text-2xl">edit_note</span>
+          </div>
+          <span class="flex items-center text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-full">
+            <span class="material-symbols-outlined text-sm mr-1">trending_up</span>+5.2%
+          </span>
+        </div>
+        <p class="text-text-muted text-sm uppercase tracking-wide">今日生成内容</p>
+        <h3 class="text-4xl font-bold mt-1.5 text-text-primary">1,284</h3>
+        <div class="mt-3 h-1 w-full bg-border-subtle rounded-full overflow-hidden">
+          <div class="h-full w-3/4 bg-primary/50 rounded-full"></div>
+        </div>
+      </div>
+      <div class="animate-on-scroll bg-neutral-light/20 border border-neutral-light rounded-2xl p-6 card-hover-effect">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2.5 bg-primary/10 rounded-xl">
+            <span class="material-symbols-outlined text-primary text-2xl">share</span>
+          </div>
+          <span class="flex items-center text-xs font-semibold bg-red-500/10 text-red-400 px-2.5 py-1 rounded-full">
+            <span class="material-symbols-outlined text-sm mr-1">trending_down</span>-2.1%
+          </span>
+        </div>
+        <p class="text-text-muted text-sm uppercase tracking-wide">累计全网分发</p>
+        <h3 class="text-4xl font-bold mt-1.5 text-text-primary">45.2k</h3>
+        <p class="text-xs text-text-muted mt-2">较昨日 -2.1%</p>
+      </div>
+      <div class="animate-on-scroll bg-neutral-light/20 border border-neutral-light rounded-2xl p-6 card-hover-effect">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2.5 bg-primary/10 rounded-xl">
+            <span class="material-symbols-outlined text-primary text-2xl">visibility</span>
+          </div>
+          <span class="flex items-center text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-full">
+            <span class="material-symbols-outlined text-sm mr-1">trending_up</span>+12.8%
+          </span>
+        </div>
+        <p class="text-text-muted text-sm uppercase tracking-wide">平均阅读/交互</p>
+        <h3 class="text-4xl font-bold mt-1.5 text-text-primary">3,420</h3>
+        <p class="text-xs text-text-muted mt-2">较昨日 +12.8%</p>
+      </div>
+      <div class="animate-on-scroll bg-neutral-light/20 border border-neutral-light rounded-2xl p-6 card-hover-effect">
+        <div class="flex justify-between items-start mb-4">
+          <div class="p-2.5 bg-primary/10 rounded-xl">
+            <span class="material-symbols-outlined text-primary text-2xl">bolt</span>
+          </div>
+          <span class="flex items-center text-xs font-semibold bg-primary/10 text-primary px-2.5 py-1 rounded-full">
+            <span class="material-symbols-outlined text-sm mr-1">trending_up</span>+0.5%
+          </span>
+        </div>
+        <p class="text-text-muted text-sm uppercase tracking-wide">AI 转化效率</p>
+        <h3 class="text-4xl font-bold mt-1.5 text-text-primary">12.5%</h3>
+        <p class="text-xs text-text-muted mt-2">较昨日 +0.5%</p>
+      </div>
+    </div>
+
+    <!-- Charts Section -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+      <!-- Task Trend Chart -->
+      <div class="lg:col-span-2 animate-on-scroll bg-neutral-light/10 border border-neutral-light rounded-2xl p-6">
+        <div class="flex justify-between items-center mb-6">
+          <h4 class="font-semibold flex items-center gap-2 text-text-primary">
+            <span class="material-symbols-outlined text-primary">show_chart</span>
+            任务生成趋势
+          </h4>
+          <select class="bg-neutral-light border border-border-subtle text-xs rounded-lg focus:ring-1 focus:ring-primary py-2 px-3 text-text-secondary">
+            <option>最近7天</option>
+            <option>最近30天</option>
+          </select>
+        </div>
+        <div class="h-72 relative flex items-end justify-between gap-1 px-2">
+          <svg class="absolute inset-0 w-full h-full p-4" preserveAspectRatio="none" viewBox="0 0 100 40">
+            <defs>
+              <linearGradient id="gradientFill" x1="0%" x2="0%" y1="0%" y2="100%">
+                <stop offset="0%" style="stop-color:#d4a373;stop-opacity:0.4"/>
+                <stop offset="100%" style="stop-color:#d4a373;stop-opacity:0"/>
+              </linearGradient>
+            </defs>
+            <path d="M0,35 Q12,28 20,32 T38,24 T52,28 T70,18 T88,22 T100,15" fill="none" stroke="#d4a373" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M0,35 Q12,28 20,32 T38,24 T52,28 T70,18 T88,22 T100,15 L100,40 L0,40 Z" fill="url(#gradientFill)" opacity="0.5"/>
+            <circle cx="20" cy="32" r="1.8" fill="#d4a373" stroke="#111317" stroke-width="1.2"/>
+            <circle cx="38" cy="24" r="1.8" fill="#d4a373" stroke="#111317" stroke-width="1.2"/>
+            <circle cx="52" cy="28" r="1.8" fill="#d4a373" stroke="#111317" stroke-width="1.2"/>
+            <circle cx="70" cy="18" r="1.8" fill="#d4a373" stroke="#111317" stroke-width="1.2"/>
+            <circle cx="88" cy="22" r="1.8" fill="#d4a373" stroke="#111317" stroke-width="1.2"/>
+          </svg>
+          <div class="absolute inset-0 flex flex-col justify-between opacity-20 pointer-events-none p-4">
+            <div class="border-t border-text-muted w-full"></div>
+            <div class="border-t border-text-muted w-full"></div>
+            <div class="border-t border-text-muted w-full"></div>
+            <div class="border-t border-text-muted w-full"></div>
+          </div>
+        </div>
+        <div class="flex justify-between mt-5 text-[11px] text-text-muted font-medium px-4 uppercase tracking-wide">
+          <span>周一</span><span>周二</span><span>周三</span><span>周四</span><span>周五</span><span>周六</span><span>周日</span>
+        </div>
+      </div>
+
+      <!-- Distribution Pie Chart -->
+      <div class="animate-on-scroll bg-neutral-light/10 border border-neutral-light rounded-2xl p-6">
+        <h4 class="font-semibold mb-6 flex items-center gap-2 text-text-primary">
+          <span class="material-symbols-outlined text-primary">pie_chart</span>
+          平台分发占比
+        </h4>
+        <div class="flex-1 flex flex-col justify-center items-center">
+          <div class="relative w-44 h-44">
+            <svg viewBox="0 0 100 100" class="transform -rotate-90 w-full h-full">
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#2a2e36" stroke-width="10"/>
+              <circle cx="50" cy="50" r="42" fill="none" stroke="#d4a373" stroke-width="10" stroke-dasharray="264" stroke-dashoffset="158.4" stroke-linecap="round"/>
+            </svg>
+            <div class="absolute inset-0 flex items-center justify-center flex-col">
+              <p class="text-3xl font-bold text-text-primary">45.2k</p>
+              <p class="text-[10px] text-text-muted uppercase tracking-wide">总分发量</p>
+            </div>
+          </div>
+          <div class="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 w-full max-w-xs mx-auto">
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary"></span><span class="text-sm text-text-secondary">抖音 (40%)</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary/60"></span><span class="text-sm text-text-secondary">小红书 (25%)</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-primary/35"></span><span class="text-sm text-text-secondary">微信 (20%)</span></div>
+            <div class="flex items-center gap-2"><span class="w-2.5 h-2.5 rounded-full bg-text-muted/40"></span><span class="text-sm text-text-secondary">其他 (15%)</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Recent Tasks Table -->
+    <div class="animate-on-scroll bg-neutral-light/10 border border-neutral-light rounded-2xl overflow-hidden">
+      <div class="p-6 border-b border-neutral-light flex justify-between items-center">
+        <h4 class="font-semibold flex items-center gap-2 text-text-primary">
+          <span class="material-symbols-outlined text-primary">list_alt</span>
+          最近生成任务
+        </h4>
+        <button class="text-primary text-xs font-medium hover:underline transition-all">查看全部 →</button>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left">
+          <thead>
+            <tr class="bg-neutral-light/30 text-text-muted text-[11px] uppercase tracking-wide font-semibold">
+              <th class="px-6 py-4">任务名称</th>
+              <th class="px-6 py-4">类型</th>
+              <th class="px-6 py-4">状态</th>
+              <th class="px-6 py-4">生成日期</th>
+              <th class="px-6 py-4 text-right">操作</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-neutral-light">
+            <tr class="table-row-hover transition-all cursor-pointer group">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-xl">movie</span></div>
+                  <span class="text-sm font-medium text-text-primary group-hover:text-primary transition-colors">夏季新品发布短视频脚本</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-text-secondary">短视频</td>
+              <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary/10 text-primary">已完成</span></td>
+              <td class="px-6 py-4 text-sm text-text-secondary">2023-11-20 14:30</td>
+              <td class="px-6 py-4 text-right"><button class="p-1.5 text-text-muted hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">more_horiz</span></button></td>
+            </tr>
+            <tr class="table-row-hover transition-all cursor-pointer">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-xl">article</span></div>
+                  <span class="text-sm font-medium text-text-primary group-hover:text-primary transition-colors">AI技术趋势行业深度报告</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-text-secondary">长图文</td>
+              <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-primary/20 text-primary-dark animate-pulse">生成中</span></td>
+              <td class="px-6 py-4 text-sm text-text-secondary">2023-11-20 15:45</td>
+              <td class="px-6 py-4 text-right"><button class="p-1.5 text-text-muted hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">more_horiz</span></button></td>
+            </tr>
+            <tr class="table-row-hover transition-all cursor-pointer">
+              <td class="px-6 py-4">
+                <div class="flex items-center gap-3">
+                  <div class="w-9 h-9 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-xl">image</span></div>
+                  <span class="text-sm font-medium text-text-primary group-hover:text-primary transition-colors">品牌联名活动主视觉海报</span>
+                </div>
+              </td>
+              <td class="px-6 py-4 text-sm text-text-secondary">平面视觉</td>
+              <td class="px-6 py-4"><span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-amber-500/10 text-amber-500">待审核</span></td>
+              <td class="px-6 py-4 text-sm text-text-secondary">2023-11-20 16:10</td>
+              <td class="px-6 py-4 text-right"><button class="p-1.5 text-text-muted hover:text-primary transition-colors"><span class="material-symbols-outlined text-xl">more_horiz</span></button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- 滚动动画触发器 -->
+<script>
+  (function initScrollAnimation() {
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '20px' });
+    elements.forEach(el => observer.observe(el));
+  })();
+</script>
+
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_2.js" defer></script>
+</body>
+</html>

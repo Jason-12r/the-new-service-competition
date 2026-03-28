@@ -1,0 +1,312 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>营销活动策划 - 后台管理系统</title>
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Font: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            dark: '#121212',
+            surface: '#1e1e1e',
+            border: '#333333'
+          },
+          borderRadius: {
+            'custom': '8px',
+          },
+          fontFamily: {
+            garamond: ['EB Garamond', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-overrides">
+    body {
+      background-color: #121212;
+      color: #e5e7eb;
+      font-family: 'EB Garamond', serif;
+    }
+    
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #121212;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #333333;
+      border-radius: 10px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #d4a373;
+    }
+
+    /* Ant Design inspired Steps style */
+    .step-item.active .step-icon {
+      background-color: #d4a373;
+      border-color: #d4a373;
+      color: white;
+    }
+    .step-item.completed .step-icon {
+      background-color: transparent;
+      border-color: #d4a373;
+      color: #d4a373;
+    }
+    .step-line {
+      height: 2px;
+      background-color: #333;
+      flex-grow: 1;
+      margin: 0 1rem;
+    }
+    .step-line.completed {
+      background-color: #d4a373;
+    }
+
+    /* Form Input overrides */
+    input, select, textarea {
+      background-color: #262626 !important;
+      border: 1px solid #404040 !important;
+      color: #fff !important;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: #d4a373 !important;
+      ring: 1px solid #d4a373 !important;
+      outline: none;
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen p-4 md:p-8">
+<!-- BEGIN: MainContainer -->
+<main class="max-w-5xl mx-auto bg-surface border border-border rounded-custom shadow-2xl overflow-hidden">
+<!-- BEGIN: Header -->
+<header class="p-6 border-b border-border bg-surface/50">
+<h1 class="text-2xl font-semibold text-primary">营销活动策划</h1>
+<p class="text-gray-400 text-sm mt-1">创建并发布您的品牌营销活动方案</p>
+</header>
+<!-- END: Header -->
+<!-- BEGIN: StepsComponent -->
+<nav class="p-8 border-b border-border" data-purpose="multi-step-indicator">
+<div class="flex items-center justify-between max-w-3xl mx-auto">
+<!-- Step 1 -->
+<div class="flex items-center step-item active" id="step-nav-1">
+<div class="w-8 h-8 rounded-full border-2 border-primary flex items-center justify-center font-bold step-icon">1</div>
+<span class="ml-2 text-sm font-medium">基本信息</span>
+</div>
+<div class="step-line"></div>
+<!-- Step 2 -->
+<div class="flex items-center step-item" id="step-nav-2">
+<div class="w-8 h-8 rounded-full border-2 border-border flex items-center justify-center font-bold text-gray-500 step-icon">2</div>
+<span class="ml-2 text-sm font-medium text-gray-500">奖品设置</span>
+</div>
+<div class="step-line"></div>
+<!-- Step 3 -->
+<div class="flex items-center step-item" id="step-nav-3">
+<div class="w-8 h-8 rounded-full border-2 border-border flex items-center justify-center font-bold text-gray-500 step-icon">3</div>
+<span class="ml-2 text-sm font-medium text-gray-500">发布活动</span>
+</div>
+</div>
+</nav>
+<!-- END: StepsComponent -->
+<!-- BEGIN: MultiStepForm -->
+<section class="p-8">
+<form class="max-w-2xl mx-auto space-y-8" id="marketing-form">
+<!-- BEGIN: FormStep1 -->
+<div class="space-y-6" id="step-content-1">
+<div data-purpose="form-group">
+<label class="block text-sm font-medium text-gray-300 mb-2">活动名称 <span class="text-red-500">*</span></label>
+<input class="w-full rounded-custom p-3 transition-all" placeholder="请输入活动名称（如：双十一年度大促）" required="" type="text"/>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div data-purpose="form-group">
+<label class="block text-sm font-medium text-gray-300 mb-2">活动类型</label>
+<select class="w-full rounded-custom p-3 transition-all">
+<option value="discount">折扣满减</option>
+<option value="lottery">幸运抽奖</option>
+<option value="group">多人拼团</option>
+<option value="flash">限时秒杀</option>
+</select>
+</div>
+<div data-purpose="form-group">
+<label class="block text-sm font-medium text-gray-300 mb-2">目标客群</label>
+<select class="w-full rounded-custom p-3 transition-all">
+<option value="all">全体用户</option>
+<option value="new">新注册用户</option>
+<option value="vip">核心VIP会员</option>
+</select>
+</div>
+</div>
+<div data-purpose="form-group">
+<label class="block text-sm font-medium text-gray-300 mb-2">活动时间范围 <span class="text-red-500">*</span></label>
+<div class="flex items-center space-x-2">
+<input class="w-full rounded-custom p-3 transition-all" type="date"/>
+<span class="text-gray-500">至</span>
+<input class="w-full rounded-custom p-3 transition-all" type="date"/>
+</div>
+</div>
+<div data-purpose="form-group">
+<label class="block text-sm font-medium text-gray-300 mb-2">活动描述</label>
+<textarea class="w-full rounded-custom p-3 transition-all" placeholder="请简要描述活动的主要内容和目的..." rows="4"></textarea>
+</div>
+</div>
+<!-- END: FormStep1 -->
+<!-- BEGIN: FormStep2 (Hidden initially) -->
+<div class="space-y-6 hidden" id="step-content-2">
+<div data-purpose="form-group">
+<label class="block text-sm font-medium text-gray-300 mb-2">中奖概率调节</label>
+<div class="flex items-center space-x-4 mt-4">
+<span class="text-xs text-gray-400">0%</span>
+<input class="w-full h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer accent-primary" id="probability-slider" max="100" min="0" type="range" value="30"/>
+<span class="text-xs text-primary font-bold" id="slider-val">30%</span>
+</div>
+</div>
+<div class="space-y-4" data-purpose="reward-list">
+<label class="block text-sm font-medium text-gray-300">奖品配置清单</label>
+<!-- Reward Item -->
+<div class="p-4 bg-dark/50 border border-border rounded-custom flex items-center justify-between">
+<div class="flex items-center space-x-3">
+<div class="w-10 h-10 bg-primary/20 flex items-center justify-center rounded text-primary">
+<svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<p class="text-sm font-bold">无门槛优惠券 10元</p>
+<p class="text-xs text-gray-500">库存: 500 / 概率: 15%</p>
+</div>
+</div>
+<button class="text-red-400 hover:text-red-300 text-xs" type="button">移除</button>
+</div>
+<button class="w-full py-2 border-2 border-dashed border-border rounded-custom text-gray-500 hover:border-primary hover:text-primary transition-all text-sm" type="button">
+              + 添加奖品项
+            </button>
+</div>
+</div>
+<!-- END: FormStep2 -->
+<!-- BEGIN: FormStep3 (Hidden initially) -->
+<div class="space-y-8 hidden py-10 text-center" id="step-content-3">
+<div class="w-16 h-16 bg-primary/10 text-primary rounded-full flex items-center justify-center mx-auto mb-4">
+<svg class="w-10 h-10" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+</div>
+<div>
+<h3 class="text-xl font-bold mb-2">配置已就绪</h3>
+<p class="text-gray-400 max-w-sm mx-auto">请最后确认活动信息，点击“确认发布”后活动将进入审核流程并在指定时间自动开启。</p>
+</div>
+<div class="bg-dark/30 p-6 rounded-custom text-left border border-border">
+<h4 class="text-xs uppercase tracking-wider text-gray-500 mb-4 font-bold">摘要预览</h4>
+<div class="grid grid-cols-2 gap-4 text-sm">
+<p class="text-gray-500">活动名称: <span class="text-gray-200 ml-2">--</span></p>
+<p class="text-gray-500">开始日期: <span class="text-gray-200 ml-2">--</span></p>
+<p class="text-gray-500">中奖概率: <span class="text-gray-200 ml-2">30%</span></p>
+<p class="text-gray-500">预算消耗: <span class="text-gray-200 ml-2">￥10,000</span></p>
+</div>
+</div>
+</div>
+<!-- END: FormStep3 -->
+<!-- BEGIN: FormNavigationButtons -->
+<footer class="flex items-center justify-between pt-6 border-t border-border mt-8">
+<button class="px-6 py-2 text-gray-400 hover:text-white transition-colors invisible" id="prev-btn" type="button">
+            上一步
+          </button>
+<div class="space-x-4">
+<button class="px-6 py-2 text-gray-400 hover:text-white transition-colors" type="button">
+              取消
+            </button>
+<button class="px-8 py-2 bg-primary hover:bg-opacity-90 text-white rounded-custom font-bold transition-all shadow-lg shadow-primary/20" id="next-btn" type="button">
+              下一步
+            </button>
+<button class="px-8 py-2 bg-primary hover:bg-opacity-90 text-white rounded-custom font-bold transition-all shadow-lg shadow-primary/20 hidden" id="submit-btn" type="submit">
+              确认发布
+            </button>
+</div>
+</footer>
+<!-- END: FormNavigationButtons -->
+</form>
+</section>
+<!-- END: MultiStepForm -->
+</main>
+<!-- END: MainContainer -->
+<script data-purpose="form-stepper-logic">
+    let currentStep = 1;
+    const totalSteps = 3;
+
+    const nextBtn = document.getElementById('next-btn');
+    const prevBtn = document.getElementById('prev-btn');
+    const submitBtn = document.getElementById('submit-btn');
+    const slider = document.getElementById('probability-slider');
+    const sliderVal = document.getElementById('slider-val');
+
+    // Slider logic
+    slider.addEventListener('input', (e) => {
+      sliderVal.textContent = e.target.value + '%';
+    });
+
+    // Step switching logic
+    function updateSteps() {
+      // Hide all contents
+      for (let i = 1; i <= totalSteps; i++) {
+        document.getElementById(`step-content-${i}`).classList.add('hidden');
+        document.getElementById(`step-nav-${i}`).classList.remove('active', 'completed');
+      }
+
+      // Show current
+      document.getElementById(`step-content-${currentStep}`).classList.remove('hidden');
+
+      // Update Nav visuals
+      for (let i = 1; i <= totalSteps; i++) {
+        const nav = document.getElementById(`step-nav-${i}`);
+        if (i < currentStep) {
+          nav.classList.add('completed');
+        } else if (i === currentStep) {
+          nav.classList.add('active');
+        }
+      }
+
+      // Button Visibility
+      prevBtn.style.visibility = (currentStep === 1) ? 'hidden' : 'visible';
+      
+      if (currentStep === totalSteps) {
+        nextBtn.classList.add('hidden');
+        submitBtn.classList.remove('hidden');
+      } else {
+        nextBtn.classList.remove('hidden');
+        submitBtn.classList.add('hidden');
+      }
+    }
+
+    nextBtn.addEventListener('click', () => {
+      if (currentStep < totalSteps) {
+        currentStep++;
+        updateSteps();
+      }
+    });
+
+    prevBtn.addEventListener('click', () => {
+      if (currentStep > 1) {
+        currentStep--;
+        updateSteps();
+      }
+    });
+  </script>
+<script data-purpose="form-submission">
+    document.getElementById('marketing-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      alert('营销活动已成功创建！系统正在审核中...');
+    });
+  </script>
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_7.js" defer></script>
+</body></html>

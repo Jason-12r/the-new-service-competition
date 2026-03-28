@@ -1,0 +1,491 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>历史任务档案页 - 任务管理系统</title>
+<!-- BEGIN: External Resources -->
+<!-- Tailwind CSS v3 CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<!-- END: External Resources -->
+<!-- BEGIN: Tailwind Configuration -->
+<script data-purpose="tailwind-config">
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            primary: {
+              DEFAULT: '#d4a373',
+              light: '#0bcad2',
+              dark: '#078f95',
+            },
+            darkBg: '#111317',
+            darkSurface: '#1e293b',
+            darkBorder: '#334155'
+          },
+          borderRadius: {
+            'custom': '8px', // ROUND_EIGHT
+          },
+          fontFamily: {
+            'garamond': ['"EB Garamond"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+<!-- END: Tailwind Configuration -->
+<!-- BEGIN: Custom Styles -->
+<style data-purpose="global-layout">
+    body {
+      background-color: #111317; /* color_mode: DARK */
+      color: #f1f5f9;
+      font-family: 'EB Garamond', serif; /* font: EB_GARAMOND */
+      min-height: 100vh;
+    }
+    /* Custom Scrollbar for Dark Mode */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #1e293b;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #334155;
+      border-radius: 4px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #475569;
+    }
+  </style>
+<style data-purpose="table-customization">
+    .ant-table-wrapper {
+      background: #1e293b;
+      border-radius: 8px;
+      overflow: hidden;
+      border: 1px solid #334155;
+    }
+    /* Mimicking Ant Design Table Styles in Tailwind */
+    .table-row-hover:hover {
+      background-color: rgba(212, 163, 115, 0.05);
+    }
+    .status-tag {
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 0.875rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+    }
+  </style>
+  <style data-purpose="glass-theme">
+    :root {
+      --glass-radius: 14px;
+      --glass-stroke: rgba(255, 255, 255, 0.08);
+      --glass-sheen: rgba(255, 255, 255, 0.12);
+      --glass-surface: rgba(255, 255, 255, 0.04);
+      --glass-shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+    }
+    .panel-glass {
+      position: relative;
+      isolation: isolate;
+      border-radius: var(--glass-radius);
+      background: linear-gradient(125deg, rgba(18,23,33,0.96), rgba(12,15,22,0.92));
+      border: 1px solid var(--glass-stroke);
+      box-shadow: var(--glass-shadow), 0 1px 0 rgba(255,255,255,0.05) inset;
+      backdrop-filter: blur(14px);
+      overflow: hidden;
+    }
+    .panel-glass::before {
+      content: "";
+      position: absolute;
+      inset: -10%;
+      background: radial-gradient(140% 140% at 15% 10%, rgba(212,163,115,0.14), transparent 48%),
+                  radial-gradient(120% 120% at 85% 0%, rgba(11,202,210,0.12), transparent 42%);
+      opacity: 0.4;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .panel-glass > * { position: relative; z-index: 1; }
+    .glass-nav {
+      border-radius: 18px;
+      padding: 10px 14px;
+      background: linear-gradient(120deg, rgba(15,18,26,0.9), rgba(16,24,35,0.85));
+      border: 1px solid var(--glass-stroke);
+      box-shadow: var(--glass-shadow);
+      backdrop-filter: blur(12px);
+    }
+    .glass-btn {
+      position: relative;
+      border-radius: var(--glass-radius);
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      color: #e2e8f0;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.08) inset;
+      overflow: hidden;
+      transition: transform 120ms ease, box-shadow 160ms ease, border-color 160ms ease, background 180ms ease;
+    }
+    .glass-btn::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(255,255,255,0.15) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 160ms ease;
+      pointer-events: none;
+    }
+    .glass-btn:hover {
+      transform: translateY(-1px);
+      border-color: rgba(212,163,115,0.65);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,163,115,0.18);
+    }
+    .glass-btn:hover::after { opacity: 1; }
+    .glass-btn:active {
+      transform: translateY(0);
+      box-shadow: 0 10px 24px rgba(0,0,0,0.35) inset;
+    }
+    .glass-btn--primary {
+      background: linear-gradient(135deg, rgba(212,163,115,0.9), rgba(7,143,149,0.78));
+      color: #0a0c10;
+      border-color: rgba(212,163,115,0.85);
+      box-shadow: 0 14px 38px rgba(212,163,115,0.35);
+    }
+    .glass-btn--secondary {
+      background: rgba(255,255,255,0.04);
+    }
+    .glass-btn--ghost {
+      background: rgba(255,255,255,0.02);
+    }
+    .glass-btn--square {
+      width: 40px;
+      height: 40px;
+      padding: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glass-btn--icon {
+      padding: 8px;
+      min-width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .glass-btn.is-active {
+      background: linear-gradient(135deg, rgba(212,163,115,0.95), rgba(11,202,210,0.7));
+      color: #0a0c10;
+      border-color: rgba(212,163,115,0.9);
+      box-shadow: 0 12px 30px rgba(212,163,115,0.35);
+    }
+    .glass-select {
+      border-radius: var(--glass-radius);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-stroke);
+      padding: 8px 12px;
+      color: #cbd5e1;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.32);
+    }
+    .title-chip {
+      display: inline-block;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: linear-gradient(120deg, rgba(255,255,255,0.05), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.25), 0 1px 0 rgba(255,255,255,0.04) inset;
+    }
+    .glass-field {
+      width: 100%;
+      border-radius: var(--glass-radius);
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--glass-stroke);
+      box-shadow: 0 12px 26px rgba(0,0,0,0.32), 0 1px 0 rgba(255,255,255,0.05) inset;
+      color: #e2e8f0;
+      padding: 10px 12px;
+      backdrop-filter: blur(10px);
+    }
+    .glass-field::placeholder { color: #94a3b8; }
+    .glass-field:focus {
+      outline: none;
+      border-color: rgba(212,163,115,0.8);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.4), 0 0 0 1px rgba(212,163,115,0.25);
+    }
+    .glass-bar {
+      border-radius: 18px;
+      background: rgba(15,18,26,0.8);
+      border: 1px solid rgba(255,255,255,0.08);
+      box-shadow: 0 14px 30px rgba(0,0,0,0.35), 0 1px 0 rgba(255,255,255,0.05) inset;
+      backdrop-filter: blur(14px);
+      padding: 20px;
+    }
+  </style>
+<!-- END: Custom Styles -->
+  <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+        /* Floating search pill */
+        .floating-search {
+          position: fixed;
+          right: 24px;
+          bottom: 24px;
+          z-index: 40;
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          padding: 12px 14px;
+          min-width: 320px;
+          border-radius: 999px;
+          background: rgba(15,18,26,0.86);
+          border: 1px solid rgba(255,255,255,0.08);
+          box-shadow: 0 18px 38px rgba(0,0,0,0.45), 0 1px 0 rgba(255,255,255,0.05) inset;
+          backdrop-filter: blur(14px);
+        }
+        @media (max-width: 768px) {
+          .floating-search {
+            left: 16px;
+            right: 16px;
+            bottom: 16px;
+            min-width: auto;
+          }
+        }
+        .floating-search input {
+          flex: 1;
+          background: transparent;
+          border: none;
+          color: #e2e8f0;
+          outline: none;
+          font-size: 14px;
+          padding: 6px 4px;
+        }
+        .floating-search input::placeholder { color: #94a3b8; }
+        .floating-search button {
+          border: 1px solid rgba(255,255,255,0.12);
+          background: linear-gradient(135deg, rgba(212,163,115,0.9), rgba(7,143,149,0.78));
+          color: #0a0c10;
+          border-radius: 14px;
+          padding: 8px 12px;
+          font-weight: 600;
+          box-shadow: 0 12px 28px rgba(212,163,115,0.32);
+          transition: transform 120ms ease, box-shadow 160ms ease;
+        }
+        .floating-search button:hover { transform: translateY(-1px); }
+        .floating-search button:active { transform: translateY(0); box-shadow: 0 10px 22px rgba(212,163,115,0.28) inset; }
+    </style>
+</head>
+<body class="dark p-6 md:p-12">
+<!-- Floating Search -->
+<div class="floating-search" data-purpose="floating-archive-search">
+  <input id="floating-search-input" placeholder="搜索任务标题或编号..." type="search">
+  <button id="floating-search-btn">搜索</button>
+</div>
+<!-- BEGIN: Main Container -->
+<main class="max-w-7xl mx-auto space-y-8" data-purpose="archive-page-container">
+<!-- BEGIN: Header Section -->
+<header class="panel-glass flex flex-col md:flex-row md:items-center justify-between gap-4 p-6">
+<div data-purpose="page-title">
+<h1 class="text-3xl font-bold tracking-tight text-white flex items-center gap-3">
+<svg class="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="box-archive" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+<path d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          历史任务档案
+        </h1>
+<p class="text-slate-400 mt-1">查看、筛选并导出系统中所有已完成或归档的历史任务记录</p>
+</div>
+<div class="flex gap-3" data-purpose="action-buttons">
+<button class="glass-btn glass-btn--secondary px-4 py-2 flex items-center gap-2">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          导出 CSV
+        </button>
+<button class="glass-btn glass-btn--primary px-4 py-2 font-semibold">
+          + 新建查询
+        </button>
+</div>
+</header>
+<!-- END: Header Section -->
+<!-- Filter bar removed per request -->
+<!-- BEGIN: Archive Table -->
+<section class="panel-glass shadow-2xl overflow-hidden" data-purpose="task-table-container">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse" id="archive-table">
+<thead>
+<tr class="bg-slate-800/50 border-b border-darkBorder">
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider">任务编号</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider">任务标题</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider">负责人</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider">优先级</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider">完成时间</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider">状态</th>
+<th class="px-6 py-4 text-sm font-semibold text-slate-300 uppercase tracking-wider text-right">操作</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-darkBorder">
+<!-- Row 1 -->
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary">#TASK-8902</td>
+<td class="px-6 py-4 text-sm font-medium text-slate-200"><span class="title-chip">Q3 季度财务报告审计</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-blue-500 flex items-center justify-center text-[10px] text-white">张</div>
+<span class="text-sm text-slate-400">张晓明</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs px-2 py-1 bg-red-500/10 text-red-400 border border-red-500/20 rounded">紧急</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-400">2023-11-20 14:30</td>
+<td class="px-6 py-4">
+<span class="status-tag bg-emerald-500/10 text-emerald-400 border-emerald-500/20">已完成</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="glass-btn glass-btn--ghost text-sm font-medium px-3 py-2">查看详情</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary">#TASK-8841</td>
+<td class="px-6 py-4 text-sm font-medium text-slate-200"><span class="title-chip">前端组件库 v2.0 迁移指南</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-purple-500 flex items-center justify-center text-[10px] text-white">L</div>
+<span class="text-sm text-slate-400">Li Wang</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs px-2 py-1 bg-yellow-500/10 text-yellow-400 border border-yellow-500/20 rounded">高</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-400">2023-11-18 09:15</td>
+<td class="px-6 py-4">
+<span class="status-tag bg-emerald-500/10 text-emerald-400 border-emerald-500/20">已完成</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="glass-btn glass-btn--ghost text-sm font-medium px-3 py-2">查看详情</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary">#TASK-8765</td>
+<td class="px-6 py-4 text-sm font-medium text-slate-200"><span class="title-chip">旧版 API 接口下线评估</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-slate-600 flex items-center justify-center text-[10px] text-white">陈</div>
+<span class="text-sm text-slate-400">陈志远</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs px-2 py-1 bg-slate-500/10 text-slate-400 border border-slate-500/20 rounded">中</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-400">2023-11-15 17:45</td>
+<td class="px-6 py-4">
+<span class="status-tag bg-slate-500/10 text-slate-400 border-slate-500/20">已取消</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="glass-btn glass-btn--ghost text-sm font-medium px-3 py-2">查看详情</button>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="table-row-hover transition-colors">
+<td class="px-6 py-4 text-sm font-mono text-primary">#TASK-8612</td>
+<td class="px-6 py-4 text-sm font-medium text-slate-200"><span class="title-chip">服务器机房例行维护检修</span></td>
+<td class="px-6 py-4">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-full bg-emerald-500 flex items-center justify-center text-[10px] text-white">运维</div>
+<span class="text-sm text-slate-400">运维小组</span>
+</div>
+</td>
+<td class="px-6 py-4">
+<span class="text-xs px-2 py-1 bg-blue-500/10 text-blue-400 border border-blue-500/20 rounded">普通</span>
+</td>
+<td class="px-6 py-4 text-sm text-slate-400">2023-11-10 23:00</td>
+<td class="px-6 py-4">
+<span class="status-tag bg-emerald-500/10 text-emerald-400 border-emerald-500/20">已完成</span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="glass-btn glass-btn--ghost text-sm font-medium px-3 py-2">查看详情</button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- BEGIN: Pagination Container -->
+<footer class="panel-glass p-6 flex items-center justify-between border-t border-darkBorder" data-purpose="pagination">
+<span class="text-sm text-slate-400">
+          共 <span class="text-slate-200 font-semibold">1,248</span> 条记录
+        </span>
+<nav aria-label="Pagination" class="flex items-center gap-2 glass-nav">
+<button class="glass-btn glass-btn--ghost glass-btn--icon disabled:opacity-30" disabled="">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 19l-7-7 7-7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<button class="glass-btn glass-btn--primary glass-btn--square font-bold text-sm is-active">1</button>
+<button class="glass-btn glass-btn--ghost glass-btn--square text-slate-200 text-sm">2</button>
+<button class="glass-btn glass-btn--ghost glass-btn--square text-slate-200 text-sm">3</button>
+<span class="text-slate-600">...</span>
+<button class="glass-btn glass-btn--ghost glass-btn--square text-slate-200 text-sm">125</button>
+<button class="glass-btn glass-btn--ghost glass-btn--icon">
+<svg class="h-4 w-4" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M9 5l7 7-7 7" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+<select class="glass-select ml-4 text-xs">
+<option>10 条/页</option>
+<option selected="">20 条/页</option>
+<option>50 条/页</option>
+</select>
+</nav>
+</footer>
+<!-- END: Pagination Container -->
+</section>
+<!-- END: Archive Table -->
+</main>
+<!-- END: Main Container -->
+<!-- BEGIN: Interactive Logic -->
+<script data-purpose="table-interactions">
+    // Placeholder for table sorting or row selection logic
+    document.addEventListener('DOMContentLoaded', () => {
+      console.log('Archive Table Initialized with Theme Custom Color: #d4a373');
+      
+      const rows = document.querySelectorAll('#archive-table tbody tr');
+      rows.forEach(row => {
+        row.addEventListener('click', () => {
+          // Logic for selecting a row or navigating to detail
+          console.log('Row clicked:', row.cells[0].innerText);
+        });
+      });
+
+      // Floating search handler: filters by title or id text
+      const searchInput = document.getElementById('floating-search-input');
+      const searchBtn = document.getElementById('floating-search-btn');
+      const tableBody = document.querySelector('#archive-table tbody');
+
+      function filterRows() {
+        const q = (searchInput.value || '').trim().toLowerCase();
+        const trs = tableBody ? tableBody.querySelectorAll('tr') : [];
+        trs.forEach(tr => {
+          const text = tr.innerText.toLowerCase();
+          tr.style.display = q ? (text.includes(q) ? '' : 'none') : '';
+        });
+      }
+
+      if (searchInput && searchBtn) {
+        searchBtn.addEventListener('click', filterRows);
+        searchInput.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter') filterRows();
+        });
+      }
+    });
+  </script>
+<!-- END: Interactive Logic -->
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_8.js" defer></script>
+</body></html>
+

@@ -1,0 +1,390 @@
+﻿<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>商家管理中心 - 后台管理系统</title>
+<!-- Tailwind CSS v3 CDN with Plugins -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Google Fonts: EB Garamond -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#d4a373',
+            dark: '#121212',
+            surface: '#1e1e1e',
+            border: '#333333'
+          },
+          fontFamily: {
+            serif: ['EB Garamond', 'serif'],
+          },
+          borderRadius: {
+            'custom': '8px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="custom-typography">
+    body {
+      font-family: 'EB Garamond', 'Noto Serif SC', serif;
+      background-color: #121212;
+      color: #e5e7eb;
+    }
+    /* Ant Design inspired custom styles for table */
+    .ant-table-wrapper {
+      background: #1e1e1e;
+      border: 1px solid #333;
+      border-radius: 8px;
+      overflow: hidden;
+    }
+    .ant-table-header {
+      background: #262626;
+      border-bottom: 1px solid #333;
+    }
+    .ant-table-row {
+      transition: background-color 0.3s;
+      border-bottom: 1px solid #262626;
+    }
+    .ant-table-row:hover {
+      background-color: #2a2a2a;
+    }
+    /* Drawer Overlay Effect */
+    #merchantDrawer {
+      transition: transform 0.3s ease-in-out;
+      transform: translateX(100%);
+    }
+    #merchantDrawer.open {
+      transform: translateX(0);
+    }
+    .drawer-overlay {
+      display: none;
+      background: rgba(0,0,0,0.6);
+    }
+    .drawer-overlay.active {
+      display: block;
+    }
+  </style>
+    <style>
+        .bg-gradient-radial {
+            background: radial-gradient(circle at top right, rgba(212,163,115,0.08) 0%, #0a0c10 80%);
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+<!-- BEGIN: MainHeader -->
+<header class="bg-surface border-b border-border sticky top-0 z-50 px-6 py-4 flex justify-between items-center" data-purpose="app-header">
+<div class="flex items-center space-x-4">
+<div class="w-10 h-10 bg-primary rounded-custom flex items-center justify-center">
+<svg class="h-6 w-6 text-white" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<h1 class="text-xl font-bold tracking-tight">商家管理中心 <span class="text-xs font-normal text-gray-500 ml-2">Merchant Management</span></h1>
+</div>
+<div class="flex items-center space-x-6">
+<div class="relative">
+<span class="absolute top-0 right-0 block h-2 w-2 rounded-full bg-red-500 ring-2 ring-surface"></span>
+<svg class="h-6 w-6 text-gray-400" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</div>
+<div class="flex items-center space-x-3 border-l border-border pl-6">
+<div class="text-right">
+<p class="text-sm font-medium">管理员</p>
+<p class="text-xs text-gray-500">Admin</p>
+</div>
+<div class="w-8 h-8 rounded-full bg-primary/20 border border-primary/50 overflow-hidden">
+<img alt="Avatar" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxPgLAfs4DH6dilsh0jEhTnpNzV60NJatCopIUftuuGlucQrq7Y4fT-TxK2_MrP_L1mqr75QLLkY4DBEAi1foTHUk5xDsJADIFc6L8vZcY-efGr79Bf0wPzbyOCA3ncatq5JRsgsIdHhi8XixsrIuOV9zYe1lmWGLdw0WCPQbUW2Mmc6Q8d8LDmdU57J6QBWVOa7GMaBUaB0-qsHCQebyXVkp7mNpmJPUSfX5hDCkxKONXJCLY7i2l8_6CTGU80pKBXgyCxlYSahM"/>
+</div>
+</div>
+</div>
+</header>
+<!-- END: MainHeader -->
+<!-- BEGIN: MainLayout -->
+<main class="p-8 max-w-[1440px] mx-auto">
+<!-- BEGIN: SearchSection -->
+<section class="mb-8 bg-surface p-6 rounded-custom border border-border" data-purpose="search-filters">
+<form class="grid grid-cols-1 md:grid-cols-4 gap-6">
+<div class="space-y-1">
+<label class="text-xs text-gray-400 uppercase tracking-wider">商家名称</label>
+<input class="w-full bg-dark border-border rounded-custom px-4 py-2 text-sm focus:ring-primary focus:border-primary transition-all" placeholder="请输入商家名称..." type="text"/>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-gray-400 uppercase tracking-wider">入驻类别</label>
+<select class="w-full bg-dark border-border rounded-custom px-4 py-2 text-sm focus:ring-primary focus:border-primary">
+<option>全部类别</option>
+<option>餐饮美食</option>
+<option>休闲娱乐</option>
+<option>美容美发</option>
+</select>
+</div>
+<div class="space-y-1">
+<label class="text-xs text-gray-400 uppercase tracking-wider">审核状态</label>
+<select class="w-full bg-dark border-border rounded-custom px-4 py-2 text-sm focus:ring-primary focus:border-primary">
+<option>全部状态</option>
+<option>已入驻</option>
+<option>审核中</option>
+<option>已拒绝</option>
+</select>
+</div>
+<div class="flex items-end space-x-3">
+<button class="flex-1 bg-primary hover:bg-opacity-90 text-white py-2 rounded-custom text-sm font-medium transition-all" type="submit">查询</button>
+<button class="px-6 py-2 border border-border text-gray-400 hover:text-white rounded-custom text-sm transition-all" type="reset">重置</button>
+</div>
+</form>
+</section>
+<!-- END: SearchSection -->
+<!-- BEGIN: TableActionToolbar -->
+<div class="mb-4 flex justify-between items-center">
+<div class="flex space-x-2">
+<button class="bg-primary px-4 py-2 rounded-custom text-sm font-medium flex items-center">
+<svg class="h-4 w-4 mr-2" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+          新增商家
+        </button>
+<button class="border border-border px-4 py-2 rounded-custom text-sm text-gray-300 hover:bg-surface transition-colors">批量导出</button>
+</div>
+<p class="text-sm text-gray-500">共找到 240 个商家记录</p>
+</div>
+<!-- END: TableActionToolbar -->
+<!-- BEGIN: MerchantTable -->
+<div class="ant-table-wrapper" data-purpose="merchant-list-table">
+<table class="w-full text-left border-collapse">
+<thead class="ant-table-header">
+<tr>
+<th class="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">商户编号</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">商家信息</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">所属行业</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">入驻时间</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-400 uppercase">状态</th>
+<th class="px-6 py-4 text-xs font-semibold text-gray-400 uppercase text-center">操作</th>
+</tr>
+</thead>
+<tbody>
+<!-- Row 1 -->
+<tr class="ant-table-row">
+<td class="px-6 py-5 text-sm font-mono text-gray-500">#M00921</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-gray-700 mr-3 flex-shrink-0">
+<img alt="Store" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCKY9Sf8M2IlF2pLG6EXxx4elwlHQgKN_B95eEXJCZhD_xzsiEexrmMc9qwcem_x0xYBfbn1iPCTeMcPvLXKEQzarbaLJu5A5ikyDZtSOlAE4B634glN3eMFt-omw5uC-jISe2YeN_W3z-sppTPQ7-T9dBBiwuSZx1CHxKyo1SwSzGo9pfcDlLCaSvDSKUnE9Cj7cr1Jk7P7zfsV0eINDIN573VW9fNPpUTsm2N6OsXnc5r72eFiINrBKs1j38Oe40ETGv6YTQxe10"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-gray-200">雅叙阁中餐厅</div>
+<div class="text-xs text-gray-500">ID: 489201</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm">餐饮美食</td>
+<td class="px-6 py-5 text-sm text-gray-400 font-serif italic">2023-10-15</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-green-900/30 text-green-400 text-xs rounded border border-green-800/50">已入驻</span>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="text-primary hover:text-opacity-80 text-sm font-medium mr-4" onclick="toggleDrawer(true)">查看详情</button>
+<button class="text-red-500 hover:text-opacity-80 text-sm font-medium">禁用</button>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="ant-table-row">
+<td class="px-6 py-5 text-sm font-mono text-gray-500">#M00922</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-gray-700 mr-3 flex-shrink-0">
+<img alt="Store" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDh9NYBPYwhlPBuXUbV_8iNVKsoVNNX1vrLYv4OeP5trqxSfC96uafn5t_iNLIMkvYH3TF5BGXyr_kDEDocydax-L1c7-hedgbFjx-Ss2zJRVGGYF7LoUFgYwiscMGg7sU4Ag9csM46wxARIqAwZswbbGal_CaOzg3hEC6sukulrxAk-LzN0LkxuBBCnU57HvAvnUmnCNEWlZu_XoU4YcS90HDlDuGrtAQ2lAqEmCaP3dhY1hPkleLUMKQYfuDGRCEe6Q8gUMjxgu0"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-gray-200">极光健身俱乐部</div>
+<div class="text-xs text-gray-500">ID: 489202</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm">体育运动</td>
+<td class="px-6 py-5 text-sm text-gray-400 font-serif italic">2023-11-02</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-blue-900/30 text-blue-400 text-xs rounded border border-blue-800/50">审核中</span>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="text-primary hover:text-opacity-80 text-sm font-medium mr-4" onclick="toggleDrawer(true)">查看详情</button>
+<button class="text-red-500 hover:text-opacity-80 text-sm font-medium">禁用</button>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="ant-table-row">
+<td class="px-6 py-5 text-sm font-mono text-gray-500">#M00923</td>
+<td class="px-6 py-5">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-gray-700 mr-3 flex-shrink-0">
+<img alt="Store" class="rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAvG1WrdU5TWNOr8Wz3YvMPpU8ZXGVDTw3egAFosoHKUbXukAOCQmhPt0qcznp1_uF6YY677DiTcjIC78yJ2I4q7Yg257lBBQFJVsWaBFi84Ldf1y_FuX1n9uQeuAfrCSCBUD-fyV-fkasJif_pJXUQE4LlUKjkfoPMhQycz06OVC0T9ybWqSznH4uf4d48IZY6TCMdNsBFCvl9es3cWbA6H-MNELeZBLJHbvLelFGkDpT90zzmS4xhvIB4r8eOB0aUkndxlABP6AM"/>
+</div>
+<div>
+<div class="text-sm font-semibold text-gray-200">时光咖啡屋</div>
+<div class="text-xs text-gray-500">ID: 489203</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-5 text-sm">休闲娱乐</td>
+<td class="px-6 py-5 text-sm text-gray-400 font-serif italic">2023-11-20</td>
+<td class="px-6 py-5">
+<span class="px-2 py-1 bg-green-900/30 text-green-400 text-xs rounded border border-green-800/50">已入驻</span>
+</td>
+<td class="px-6 py-5 text-center">
+<button class="text-primary hover:text-opacity-80 text-sm font-medium mr-4" onclick="toggleDrawer(true)">查看详情</button>
+<button class="text-red-500 hover:text-opacity-80 text-sm font-medium">禁用</button>
+</td>
+</tr>
+</tbody>
+</table>
+<!-- Table Pagination -->
+<div class="px-6 py-4 border-t border-border flex justify-between items-center bg-surface/50">
+<div class="text-sm text-gray-500">显示第 1 到 10 条，共 240 条</div>
+<div class="flex space-x-2">
+<button class="px-3 py-1 border border-border rounded text-sm disabled:opacity-50">上一页</button>
+<button class="px-3 py-1 bg-primary border border-primary rounded text-sm text-white">1</button>
+<button class="px-3 py-1 border border-border rounded text-sm hover:bg-dark">2</button>
+<button class="px-3 py-1 border border-border rounded text-sm hover:bg-dark">3</button>
+<button class="px-3 py-1 border border-border rounded text-sm hover:bg-dark">下一页</button>
+</div>
+</div>
+</div>
+<!-- END: MerchantTable -->
+</main>
+<!-- END: MainLayout -->
+<!-- BEGIN: MerchantDetailDrawer -->
+<div class="drawer-overlay fixed inset-0 z-[60]" id="drawerOverlay" onclick="toggleDrawer(false)"></div>
+<aside class="fixed top-0 right-0 h-full w-full md:w-[600px] bg-dark shadow-2xl z-[70] flex flex-col border-l border-border" id="merchantDrawer">
+<!-- Drawer Header -->
+<div class="p-6 border-b border-border flex justify-between items-center bg-surface">
+<h2 class="text-xl font-bold flex items-center">
+<span class="mr-2">商家详情</span>
+<span class="text-xs font-normal text-gray-400 border border-gray-700 px-2 py-0.5 rounded uppercase">ID: 489201</span>
+</h2>
+<button class="p-2 hover:bg-dark rounded-full transition-colors text-gray-400" onclick="toggleDrawer(false)">
+<svg class="h-6 w-6" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 18L18 6M6 6l12 12" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+</button>
+</div>
+<!-- Drawer Content -->
+<div class="flex-1 overflow-y-auto p-8 space-y-10" data-purpose="drawer-body">
+<!-- Section: Basic Info -->
+<section>
+<div class="flex items-center space-x-4 mb-6">
+<div class="w-20 h-20 rounded-custom overflow-hidden bg-surface ring-2 ring-primary ring-offset-4 ring-offset-dark">
+<img alt="Merchant Logo" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBseS9j13ETsdCqD_5FFY9Hsz-7yT-doZPiQpE1WncPhXrnJU8FRZzDUqe7xreD1Ipj47aRaAih948Ji3iyiURzD4D_elQQHv_iKutWuqK0zETHO3Dz2xW5-SSnfbVZJd4EWYh1sOQ8cBmvv1huwJ1WjkZ4AwUbwma3f21DD6d1kwNgsGC63L8XLkMbFsEru4AOf3rIv7644WmitHJOAla76RbmogmkWNdytepmHUzr69ew8OKytU4q3QIFywc6zLK5n6Ww0ufDjQg"/>
+</div>
+<div>
+<h3 class="text-2xl font-serif">雅叙阁中餐厅</h3>
+<p class="text-primary">精品川湘粤菜 · 私人订制</p>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-y-4 text-sm bg-surface p-6 rounded-custom border border-border">
+<div>
+<p class="text-gray-500 mb-1">联系人</p>
+<p>李先生 (经理)</p>
+</div>
+<div>
+<p class="text-gray-500 mb-1">联系电话</p>
+<p class="font-mono">138-xxxx-8888</p>
+</div>
+<div class="col-span-2">
+<p class="text-gray-500 mb-1">经营地址</p>
+<p>上海市浦东新区世纪大道 100 号 A 座 8 楼</p>
+</div>
+</div>
+</section>
+<!-- Section: Branding Story Editor -->
+<section>
+<div class="flex justify-between items-end mb-4">
+<h4 class="text-lg font-semibold border-l-4 border-primary pl-3">品牌故事编辑</h4>
+<span class="text-xs text-gray-500">最后更新于 2023-11-25</span>
+</div>
+<div class="space-y-4" data-purpose="branding-form">
+<div class="space-y-1">
+<label class="text-sm text-gray-400">品牌简介</label>
+<textarea class="w-full bg-surface border-border rounded-custom text-sm p-4 focus:ring-primary focus:border-primary" placeholder="请输入品牌的历史、理念和特色..." rows="4">雅叙阁创立于2015年，秉承“雅致餐饮，叙旧人生”的理念，致力于将中国传统饮食文化与现代空间艺术相结合。我们精选时令食材，由名厨亲自操刀...</textarea>
+</div>
+<div class="space-y-2">
+<label class="text-sm text-gray-400">品牌视觉 (封面图)</label>
+<div class="grid grid-cols-3 gap-3">
+<div class="aspect-video relative group rounded-custom overflow-hidden border border-border">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDc_a_sgYTZEyTY0t_5rhXdJ750-3jNndUXMKPjsuNbgZzCfKGRlfKJ-gcMU0u4hWKicvPtokZzEs9X32nV2LYoNY6_yozr9VvJdzrovdRRWiVvOukzkqL0qYszkb7SSUeKv7EvEJZHPoMg4DxOYVd5D4c8aJ3eW577NEyMw8i6VF7pUX9LGppkauulqQr4n8-FRgWigoxTDTAD3eUJHZz6o4s0DNCkkoeKiSTmJIv82YY3U8wIk5EFB28xRd2DhoI12tgU3WatMdc"/>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<button class="text-white text-xs underline">替换</button>
+</div>
+</div>
+<div class="aspect-video relative group rounded-custom overflow-hidden border border-border">
+<img class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAm7FyComRG3AoE7oz3evonFJlPvI9Yeeok_UTYG49-mSMC6Dk3LGiNyfgiUeFp_FQju0pnRpFaKz1f58lr2pOor-l-QclOax_EDanL5eDpc1ZMhKsE964fATwQWPZYurOyoyel9T0bTnrsfreT0wRduOpebBKvZqRF_EQhQr_68k71OBSjPkYg6KGGAQgxabNzehjOwfSYZ-oUqpB3OR0K2fFRll9XKNujEEm0shvCLM9LqpI695GusgnT99ELydcIIsfXTLK3rM0"/>
+<div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 flex items-center justify-center transition-opacity">
+<button class="text-white text-xs underline">替换</button>
+</div>
+</div>
+<button class="aspect-video border-2 border-dashed border-border rounded-custom flex flex-col items-center justify-center text-gray-500 hover:border-primary hover:text-primary transition-colors">
+<svg class="h-6 w-6 mb-1" fill="none" stroke="currentColor" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M12 4v16m8-8H4" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+</svg>
+<span class="text-[10px]">上传照片</span>
+</button>
+</div>
+</div>
+</div>
+</section>
+<!-- Section: Performance Stats -->
+<section>
+<h4 class="text-lg font-semibold border-l-4 border-primary pl-3 mb-4">月度经营概况</h4>
+<div class="grid grid-cols-3 gap-4">
+<div class="bg-surface p-4 rounded-custom text-center">
+<p class="text-xs text-gray-500 mb-1">总订单量</p>
+<p class="text-xl font-bold font-mono">1,284</p>
+</div>
+<div class="bg-surface p-4 rounded-custom text-center">
+<p class="text-xs text-gray-500 mb-1">成交金额</p>
+<p class="text-xl font-bold font-mono text-primary">¥92.4k</p>
+</div>
+<div class="bg-surface p-4 rounded-custom text-center">
+<p class="text-xs text-gray-500 mb-1">店铺评分</p>
+<p class="text-xl font-bold font-mono">4.8</p>
+</div>
+</div>
+</section>
+</div>
+<!-- Drawer Footer -->
+<div class="p-6 border-t border-border bg-surface flex space-x-4">
+<button class="flex-1 bg-primary hover:bg-opacity-90 text-white py-3 rounded-custom font-medium transition-all">保存品牌故事</button>
+<button class="px-8 py-3 border border-border text-gray-400 hover:text-white rounded-custom transition-all" onclick="toggleDrawer(false)">取消</button>
+</div>
+</aside>
+<!-- END: MerchantDetailDrawer -->
+<!-- BEGIN: Scripts -->
+<script data-purpose="drawer-interaction">
+    function toggleDrawer(isOpen) {
+      const drawer = document.getElementById('merchantDrawer');
+      const overlay = document.getElementById('drawerOverlay');
+      
+      if (isOpen) {
+        drawer.classList.add('open');
+        overlay.classList.add('active');
+        document.body.style.overflow = 'hidden'; // Prevent background scrolling
+      } else {
+        drawer.classList.remove('open');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    }
+  </script>
+<!-- END: Scripts -->
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_5.js" defer></script>
+</body></html><!-- MISSING_IMAGES:
+- Merchant Logo: Placeholder used in drawer
+- Visual 1: Brand story cover image placeholder
+- Visual 2: Brand story second image placeholder
+- S1, S2, S3: Merchant table avatars
+-->

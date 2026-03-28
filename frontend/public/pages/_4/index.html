@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+
+<html class="dark" lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Eb+Garamond:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#d4a373",
+                        "background-light": "#f5f8f8",
+                        "background-dark": "#0a0c10",
+                    },
+                    fontFamily: {
+                        "display": ["Eb Garamond", "sans-serif"]
+                    },
+                    borderRadius: {"DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px"},
+                },
+            },
+        }
+    </script>
+<style>
+        body {
+            font-family: 'Public Sans', 'Noto Sans SC', sans-serif;
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(212, 163, 115, 0.2);
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark bg-gradient-radial text-slate-900 dark:text-slate-100 min-h-screen">
+<div class="relative flex h-auto min-h-screen w-full flex-col group/design-root overflow-x-hidden">
+<!-- Top Navigation -->
+<header class="flex items-center justify-between border-b border-primary/20 px-6 py-4 sticky top-0 bg-background-dark/80 backdrop-blur-md z-50">
+<div class="flex items-center gap-4">
+<div class="size-8 bg-primary/20 rounded-lg flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">view_object_track</span>
+</div>
+<div>
+<h2 class="text-white text-lg font-bold leading-tight tracking-tight">任务详情追溯</h2>
+<p class="text-primary/60 text-xs font-medium">智能体协同工作流回溯系统</p>
+</div>
+</div>
+<div class="flex gap-3">
+<button class="flex items-center justify-center rounded-lg h-10 bg-primary text-white px-4 gap-2 text-sm font-bold hover:bg-primary/80 transition-all">
+<span class="material-symbols-outlined text-[20px]">refresh</span>
+                    重新生成
+                </button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-primary/20 text-primary border border-primary/30 px-4 gap-2 text-sm font-bold hover:bg-primary/30 transition-all">
+<span class="material-symbols-outlined text-[20px]">ios_share</span>
+                    导出审计报告
+                </button>
+<button class="flex items-center justify-center rounded-lg h-10 bg-slate-800 text-slate-200 px-3 hover:bg-slate-700 transition-all">
+<span class="material-symbols-outlined text-[20px]">more_horiz</span>
+</button>
+</div>
+</header>
+<main class="flex flex-1 gap-6 p-6 max-w-[1440px] mx-auto w-full">
+<!-- Sidebar: Task Info & Input Params -->
+<aside class="w-80 flex flex-col gap-6 shrink-0">
+<!-- Status Card -->
+<div class="bg-primary/5 border border-primary/20 rounded-xl p-5">
+<div class="flex items-center justify-between mb-4">
+<span class="px-2 py-1 rounded bg-primary text-white text-[10px] font-bold tracking-wider">COMPLETED</span>
+<span class="text-primary/60 text-xs">ID: TASK-88291</span>
+</div>
+<div class="space-y-3">
+<div class="flex justify-between items-center">
+<span class="text-slate-400 text-xs">执行时长</span>
+<span class="text-slate-100 text-sm font-medium">12m 45s</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-400 text-xs">开始时间</span>
+<span class="text-slate-100 text-sm font-medium">2023-10-24 14:20:10</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="text-slate-400 text-xs">模型选择</span>
+<span class="text-slate-100 text-sm font-medium">GPT-4o / Claude 3.5</span>
+</div>
+</div>
+</div>
+<!-- Input Parameters -->
+<div class="bg-slate-900/40 border border-slate-800 rounded-xl p-5">
+<h3 class="text-slate-100 text-sm font-bold mb-4 flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-sm">settings_input_component</span>
+                        输入参数回顾
+                    </h3>
+<div class="space-y-4">
+<div>
+<label class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">任务目标</label>
+<p class="text-slate-300 text-sm mt-1 leading-relaxed">分析 2024Q3 全球新能源汽车市场趋势并生成深度行业报告。</p>
+</div>
+<div>
+<label class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">关键词</label>
+<div class="flex flex-wrap gap-2 mt-1">
+<span class="px-2 py-0.5 bg-slate-800 rounded text-slate-400 text-xs">EV Market</span>
+<span class="px-2 py-0.5 bg-slate-800 rounded text-slate-400 text-xs">Q3 2024</span>
+<span class="px-2 py-0.5 bg-slate-800 rounded text-slate-400 text-xs">Policy Impact</span>
+</div>
+</div>
+<div>
+<label class="text-slate-500 text-[10px] uppercase font-bold tracking-widest">输出偏好</label>
+<p class="text-slate-300 text-sm mt-1">专业化、包含数据图表分析、中文。</p>
+</div>
+</div>
+</div>
+<button class="w-full flex items-center justify-center gap-2 py-3 rounded-xl border border-slate-700 hover:bg-slate-800 transition-colors text-slate-400 text-sm font-medium">
+<span class="material-symbols-outlined text-sm">terminal</span>
+                    查看完整执行日志
+                </button>
+</aside>
+<!-- Main Content: Timeline & Output -->
+<div class="flex-1 flex flex-col gap-6 overflow-hidden">
+<!-- Agent Execution Chain -->
+<section class="bg-slate-900/40 border border-slate-800 rounded-xl p-6">
+<h3 class="text-slate-100 text-lg font-bold mb-8 flex items-center gap-3">
+<span class="material-symbols-outlined text-primary">account_tree</span>
+                        智能体执行链路
+                    </h3>
+<div class="relative space-y-8 before:content-[''] before:absolute before:left-4 before:top-2 before:bottom-2 before:w-0.5 before:bg-primary/20">
+<!-- Timeline Node 1 -->
+<div class="relative pl-12">
+<div class="absolute left-1.5 top-1 size-5 rounded-full bg-primary border-4 border-background-dark flex items-center justify-center"></div>
+<div class="bg-slate-800/50 rounded-xl border border-slate-700/50 overflow-hidden">
+<div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-700/30 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-blue-500/10 text-blue-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">search</span>
+</div>
+<div>
+<h4 class="text-slate-100 font-bold text-sm">数据检索智能体 (Search-Agent)</h4>
+<p class="text-slate-500 text-xs">完成检索: 15个数据源, 84k 原始文本</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium">
+<span class="text-slate-400">耗时: 3.2s</span>
+<span class="text-slate-400">Tokens: 1.2k</span>
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Node 2 (Expanded) -->
+<div class="relative pl-12">
+<div class="absolute left-1.5 top-1 size-5 rounded-full bg-primary border-4 border-background-dark flex items-center justify-center"></div>
+<div class="bg-slate-800/50 rounded-xl border border-primary/30 overflow-hidden shadow-[0_0_20px_rgba(212,163,115,0.05)]">
+<div class="p-4 flex items-center justify-between bg-primary/5 border-b border-primary/20">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-primary/20 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">analytics</span>
+</div>
+<div>
+<h4 class="text-slate-100 font-bold text-sm">逻辑分析智能体 (Analyst-Agent)</h4>
+<p class="text-primary text-xs font-medium">正在处理多维趋势矩阵...</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium">
+<span class="text-primary/80">耗时: 5.8s</span>
+<span class="text-primary/80">Tokens: 4.8k</span>
+<span class="material-symbols-outlined text-primary">expand_less</span>
+</div>
+</div>
+<div class="p-5 grid grid-cols-2 gap-4 bg-slate-900/20">
+<div class="space-y-2">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Input Prompt</p>
+<div class="bg-background-dark p-3 rounded-lg border border-slate-800 text-xs text-slate-400 leading-relaxed custom-scrollbar max-h-32 overflow-y-auto">
+                                            "请对以上检索到的15个数据源进行分类汇总。重点关注：1. 各地区Q3销量同比增速 2. 核心电池技术突破点 3. 头部车企毛利率变动趋势..."
+                                        </div>
+</div>
+<div class="space-y-2">
+<p class="text-[10px] text-slate-500 uppercase font-bold tracking-wider">Output Response</p>
+<div class="bg-background-dark p-3 rounded-lg border border-slate-800 text-xs text-slate-300 leading-relaxed custom-scrollbar max-h-32 overflow-y-auto">
+                                            {
+                                                "status": "success",
+                                                "analysis": "2024年Q3全球新能源汽车销量达到410万辆，同比增长22%。中国市场继续领跑，占比58%。欧洲市场出现波动，主要受补贴退坡影响...",
+                                                "metrics": [
+                                                    {"region": "China", "growth": "31%"},
+                                                    {"region": "Europe", "growth": "-2%"}
+                                                ]
+                                            }
+                                        </div>
+</div>
+</div>
+</div>
+</div>
+<!-- Timeline Node 3 -->
+<div class="relative pl-12">
+<div class="absolute left-1.5 top-1 size-5 rounded-full bg-primary border-4 border-background-dark flex items-center justify-center"></div>
+<div class="bg-slate-800/50 rounded-xl border border-slate-700/50 overflow-hidden">
+<div class="p-4 flex items-center justify-between cursor-pointer hover:bg-slate-700/30 transition-colors">
+<div class="flex items-center gap-3">
+<div class="size-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center">
+<span class="material-symbols-outlined text-sm">edit_note</span>
+</div>
+<div>
+<h4 class="text-slate-100 font-bold text-sm">文案润色智能体 (Writer-Agent)</h4>
+<p class="text-slate-500 text-xs">生成最终行业研究报告</p>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-medium">
+<span class="text-slate-400">耗时: 3.1s</span>
+<span class="text-slate-400">Tokens: 2.1k</span>
+<span class="material-symbols-outlined text-slate-500">expand_more</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Final Output Preview -->
+<section class="flex-1 bg-slate-900/40 border border-slate-800 rounded-xl flex flex-col overflow-hidden">
+<div class="px-6 py-4 border-b border-slate-800 flex items-center justify-between bg-slate-800/20">
+<h3 class="text-slate-100 font-bold flex items-center gap-2">
+<span class="material-symbols-outlined text-primary">description</span>
+                            最终产出文案预览
+                        </h3>
+<div class="flex gap-2">
+<button class="p-1.5 hover:bg-slate-700 rounded transition-colors text-slate-400" title="复制文本">
+<span class="material-symbols-outlined text-base">content_copy</span>
+</button>
+<button class="p-1.5 hover:bg-slate-700 rounded transition-colors text-slate-400" title="全屏预览">
+<span class="material-symbols-outlined text-base">fullscreen</span>
+</button>
+</div>
+</div>
+<div class="p-8 overflow-y-auto custom-scrollbar flex-1 bg-background-dark/30">
+<article class="max-w-3xl mx-auto prose prose-invert">
+<h1 class="text-2xl font-bold text-slate-100 mb-6 font-display italic">2024年Q3全球新能源汽车市场深度洞察</h1>
+<p class="text-slate-300 leading-relaxed mb-4">
+                                2024年第三季度，全球新能源汽车市场进入了深度变革期。尽管受宏观经济波动影响，整体增速较去年同期有所放缓，但产业内部的结构化转型正在加速进行。
+                            </p>
+<h2 class="text-lg font-bold text-primary mb-3">核心增长引擎：中国市场的稳健扩张</h2>
+<p class="text-slate-300 leading-relaxed mb-4">
+                                中国市场在本季度表现出色，国内零售渗透率首次连续三个月突破50%。比亚迪等头部车企通过规模效应进一步压缩成本，推动了插电混动（PHEV）市场的爆发。
+                            </p>
+<div class="bg-primary/5 border-l-4 border-primary p-4 my-6 italic text-slate-400">
+                                "随着固态电池技术的小规模试装，续航焦虑这一核心痛点将在未来24个月内得到实质性缓解。"
+                            </div>
+<h2 class="text-lg font-bold text-primary mb-3">区域性挑战与机遇</h2>
+<p class="text-slate-300 leading-relaxed">
+                                欧洲市场在Q3面临多重压力，包括德国政府补贴的正式退出以及针对特定进口车型的反补贴调查。然而，这正在倒逼当地传统主机厂（如大众、宝马）加速自身电动化平台的研发进度。
+                            </p>
+</article>
+</div>
+</section>
+</div>
+</main>
+</div>
+<script src="/shared/bridge.js" defer></script>
+<script src="/shared/pages/_4.js" defer></script>
+</body></html>
